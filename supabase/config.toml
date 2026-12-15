@@ -1,0 +1,6 @@
+# Existing production JWT verification settings; authentication is checked in the function handlers.
+[functions.roblox-code-v2]
+verify_jwt = false
+
+[functions.roblox-login-v2]
+verify_jwt = false
