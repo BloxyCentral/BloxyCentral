@@ -374,6 +374,34 @@ main{max-width:none;min-width:0;margin:0;padding:94px 28px 40px;position:relativ
 .bc-community-owner{margin-top:16px}
 
 </style>
+
+<style id="bc-pet-catalog-style">
+.bc-catalog-panel { padding: 22px; background: var(--panel); }
+.bc-catalog-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.bc-catalog-heading h2 { margin: 0 0 4px; }
+.bc-catalog-heading p { margin: 0; }
+.bc-catalog-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, .42fr) minmax(130px, .55fr); gap: 12px; }
+.bc-catalog-field { display: grid; gap: 6px; min-width: 0; color: var(--muted); font-size: 12px; font-weight: 700; }
+.bc-catalog-field .input { min-width: 0; width: 100%; color: var(--text); font: inherit; font-size: 14px; font-weight: 500; }
+.bc-catalog-status { min-height: 23px; margin: 15px 0 10px; }
+.bc-catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 12px; }
+.bc-catalog-tile { display: flex; flex-direction: column; min-width: 0; padding: 10px; border: 1px solid var(--line); background: var(--panel2); border-radius: 12px; overflow: hidden; }
+.bc-catalog-image { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: radial-gradient(circle at center, #61468b32, transparent 70%); overflow: hidden; border-radius: 8px; margin-bottom: 8px; }
+.bc-catalog-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bc-catalog-image .bc-catalog-placeholder { position: absolute; inset: 0; display: grid; place-items: center; font-size: 36px; }
+.bc-catalog-image .bc-catalog-placeholder[hidden] { display: none; }
+.bc-catalog-category { font-size: 9px; color: #c6a9f5; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+.bc-catalog-name { font-size: 13px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; min-height: 2.8em; margin: 0 0 4px; }
+.bc-catalog-variant { font-size: 11px; color: var(--muted); margin: 0 0 8px; line-height: 1.35; overflow-wrap: anywhere; }
+.bc-catalog-value { display: grid; gap: 4px; margin-top: auto; padding-top: 9px; border-top: 1px solid var(--line); }
+.bc-catalog-source { color: var(--muted); font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+.bc-catalog-price { color: #d7baff; font-size: 13px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.bc-catalog-price.bc-catalog-unpriced { color: var(--muted); font-size: 11px; }
+.bc-catalog-pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 20px; }
+.bc-catalog-empty { grid-column: 1 / -1; color: var(--muted); text-align: center; padding: 30px 12px; }
+@media (max-width: 800px) { .bc-catalog-panel { padding: 16px; } .bc-catalog-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bc-catalog-field:first-child { grid-column: 1 / -1; } .bc-catalog-grid { grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 9px; } }
+
+</style>
 </head>
 <body>
 <div class="app">
@@ -386,6 +414,7 @@ main{max-width:none;min-width:0;margin:0;padding:94px 28px 40px;position:relativ
 <button data-page="coinflip" title="Coinflip" aria-label="Coinflip">🪙 <span>Coinflip</span></button>
 
 <button data-page="inventory" title="Inventory" aria-label="Inventory"><svg class="nav-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9h14l1 11H4L5 9Z"></path><path d="M8 9V7.5a4 4 0 0 1 8 0V9"></path></svg> <span>Inventory</span></button>
+<button data-page="catalog" title="Pet Catalog" aria-label="Pet Catalog">🐾 <span>Pet Catalog</span></button>
 <button data-page="upgrader" title="Upgrader" aria-label="Upgrader"><svg class="nav-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V4"></path><path d="m5 11 7-7 7 7"></path></svg> <span data-i18n="navUpgrader">Upgrader</span></button>
 <div class="nav-label">Community</div>
 <button data-page="chat" title="Chat" aria-label="Chat"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-4 3v-9A8 8 0 0 1 10 5h2.5a7.5 7.5 0 0 1 7.5 6.5Z"/><path d="M7 11h8M7 14h5"/></svg> <span data-i18n="navChat">Chat</span></button>
@@ -448,7 +477,7 @@ main{max-width:none;min-width:0;margin:0;padding:94px 28px 40px;position:relativ
 </section>
 
 <section id="page-inventory" class="hidden">
-<div class="card"><div style="display:flex;justify-content:space-between"><div><h2>Your inventory</h2><div class="small">Your pets and items, all in one place.</div></div><div class="bc-inventory-actions"><button type="button" class="btn alt small" data-bc-go="depo">Depo</button><button id="refreshInventoryButton" class="btn alt small">Refresh</button></div></div><div id="inventory" class="grid"></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><div><h2>Your inventory</h2><div class="small">Your pets and items, all in one place.</div></div><div class="bc-inventory-actions"><button type="button" class="btn alt small" data-bc-go="catalog">Pet Catalog</button><button type="button" class="btn alt small" data-bc-go="depo">Depo</button><button id="refreshInventoryButton" class="btn alt small">Refresh</button></div></div><div id="inventory" class="grid"></div></div>
 <div class="card"><h2>💎 Gems</h2><div class="gem-card"><div class="gem-icon">💎</div><div id="inventoryGemBalance" class="gem-balance">0</div></div></div>
 </section>
 
@@ -473,28 +502,28 @@ main{max-width:none;min-width:0;margin:0;padding:94px 28px 40px;position:relativ
 <!-- BC Upgrader v2: add inside the existing #page-upgrader section. -->
 <div class="bc-up2" id="bcUp2Root">
   <div class="bc-up2-heading">
-    <div><p class="bc-up2-kicker">BLOXYCENTRAL · PET SIMULATOR 99</p><h2>Upgrader</h2><p>Setze Gems und Pets ein. Das Ergebnis wird sicher auf dem Server entschieden.</p></div>
-    <div class="bc-up2-balance">Guthaben <strong id="bcUp2Balance">—</strong></div>
+    <div><p class="bc-up2-kicker">BLOXYCENTRAL · PET SIMULATOR 99</p><h2>Upgrader</h2><p>Stake Gems and pets. The server determines the result securely.</p></div>
+    <div class="bc-up2-balance">Balance <strong id="bcUp2Balance">—</strong></div>
   </div>
   <div class="bc-up2-layout">
     <div class="bc-up2-stage">
       <div class="bc-up2-wheel-frame">
         <div class="bc-up2-pointer" aria-hidden="true"></div>
-        <canvas id="bcUp2Wheel" width="440" height="440" aria-label="Upgrader-Rad mit Gewinn- und Verlustbereich"></canvas>
-        <div class="bc-up2-center" aria-hidden="true"><small>Upgrade auf</small><strong id="bcUp2TargetName">Ziel wählen</strong><span id="bcUp2TargetValue">—</span><b id="bcUp2CenterChance">0 %</b></div>
+        <canvas id="bcUp2Wheel" width="440" height="440" aria-label="Upgrader wheel with winning and losing sections"></canvas>
+        <div class="bc-up2-center" aria-hidden="true"><small>Upgrade to</small><strong id="bcUp2TargetName">Choose target</strong><span id="bcUp2TargetValue">—</span><b id="bcUp2CenterChance">0 %</b></div>
       </div>
-      <label class="bc-up2-rotation" for="bcUp2Rotation">Gewinnbereich drehen <input type="range" id="bcUp2Rotation" min="0" max="359" value="0"><output id="bcUp2RotationLabel">0°</output></label>
+      <label class="bc-up2-rotation" for="bcUp2Rotation">Rotate winning section <input type="range" id="bcUp2Rotation" min="0" max="359" value="0"><output id="bcUp2RotationLabel">0°</output></label>
       <button class="bc-up2-spin" id="bcUp2Spin" type="button" disabled>UPGRADE</button>
-      <p class="bc-up2-status" id="bcUp2Status" role="status" aria-live="polite">Wähle zuerst deinen Einsatz und ein Ziel.</p>
+      <p class="bc-up2-status" id="bcUp2Status" role="status" aria-live="polite">Choose your stake and a target first.</p>
     </div>
     <aside class="bc-up2-side">
-      <div class="bc-up2-card"><h3>Einsatz</h3><label for="bcUp2Gems">Gems in B (1 B = 1 Milliarde Gems)</label><div class="bc-up2-input-row"><input id="bcUp2Gems" inputmode="decimal" autocomplete="off" placeholder="0,00" value="0"><b>B</b></div><div class="bc-up2-stake-line"><span>Gesamt</span><strong id="bcUp2StakeTotal">0 B</strong></div><div class="bc-up2-stake-line"><span>Mindest-Ziel ×1,2</span><strong id="bcUp2Minimum">0 B</strong></div><div class="bc-up2-chips" id="bcUp2Chips"></div></div>
-      <button class="bc-up2-inventory-button" id="bcUp2InventoryOpen" type="button">🎒 Pets aus Inventar einsetzen</button>
-      <div class="bc-up2-card"><h3>Gewinnchance</h3><div class="bc-up2-big-chance" id="bcUp2SideChance">0 %</div><div class="bc-up2-stake-line"><span>Formel</span><strong>Einsatz ÷ Ziel × 0,9</strong></div></div>
+      <div class="bc-up2-card"><h3>Stake</h3><label for="bcUp2Gems">Gems in billions (1B = 1 billion Gems)</label><div class="bc-up2-input-row"><input id="bcUp2Gems" inputmode="decimal" autocomplete="off" placeholder="0.00" value="0"><b>B</b></div><div class="bc-up2-stake-line"><span>Total</span><strong id="bcUp2StakeTotal">0 B</strong></div><div class="bc-up2-stake-line"><span>Minimum target ×1.2</span><strong id="bcUp2Minimum">0 B</strong></div><div class="bc-up2-chips" id="bcUp2Chips"></div></div>
+      <button class="bc-up2-inventory-button" id="bcUp2InventoryOpen" type="button">🎒 Stake pets from inventory</button>
+      <div class="bc-up2-card"><h3>Win chance</h3><div class="bc-up2-big-chance" id="bcUp2SideChance">0 %</div><div class="bc-up2-stake-line"><span>Formula</span><strong>Stake ÷ target × 0.9</strong></div></div>
     </aside>
   </div>
-  <div class="bc-up2-targets"><div class="bc-up2-target-heading"><h3>Ziel wählen</h3><input id="bcUp2TargetSearch" type="search" placeholder="Pet suchen…" autocomplete="off" aria-label="Ziel-Pet suchen"></div><div class="bc-up2-target-grid" id="bcUp2TargetGrid"></div><div class="bc-up2-custom"><label for="bcUp2CustomGems">Oder eigener Endwert in Gems:</label><div class="bc-up2-input-row"><input id="bcUp2CustomGems" inputmode="decimal" autocomplete="off" placeholder="z. B. 2,00"><b>B</b></div><button id="bcUp2CustomSelect" type="button">Als Ziel wählen</button></div></div>
-  <div class="bc-up2-modal hidden" id="bcUp2InventoryModal" role="dialog" aria-modal="true" aria-labelledby="bcUp2InventoryTitle"><div class="bc-up2-modal-card"><div class="bc-up2-modal-head"><h3 id="bcUp2InventoryTitle">Dein Inventar</h3><button id="bcUp2InventoryClose" type="button" aria-label="Inventar schließen">×</button></div><p>Wähle die Menge pro Pet. Höchstens 50 Pets je Upgrade.</p><div class="bc-up2-inventory-grid" id="bcUp2InventoryGrid"></div><button class="bc-up2-done" id="bcUp2InventoryDone" type="button">Fertig</button></div></div>
+  <div class="bc-up2-targets"><div class="bc-up2-target-heading"><h3>Choose target</h3><input id="bcUp2TargetSearch" type="search" placeholder="Search pets…" autocomplete="off" aria-label="Search target pets"></div><div class="bc-up2-target-grid" id="bcUp2TargetGrid"></div><div class="bc-up2-custom"><label for="bcUp2CustomGems">Or enter a custom Gem target</label><div class="bc-up2-input-row"><input id="bcUp2CustomGems" inputmode="decimal" autocomplete="off" placeholder="e.g. 2.00"><b>B</b></div><button id="bcUp2CustomSelect" type="button">Select target</button></div></div>
+  <div class="bc-up2-modal hidden" id="bcUp2InventoryModal" role="dialog" aria-modal="true" aria-labelledby="bcUp2InventoryTitle"><div class="bc-up2-modal-card"><div class="bc-up2-modal-head"><h3 id="bcUp2InventoryTitle">Your inventory</h3><button id="bcUp2InventoryClose" type="button" aria-label="Close inventory">×</button></div><p>Choose a quantity for each pet. Up to 50 pets per upgrade.</p><div class="bc-up2-inventory-grid" id="bcUp2InventoryGrid"></div><button class="bc-up2-done" id="bcUp2InventoryDone" type="button">Done</button></div></div>
 </div>
 </section>
 
@@ -504,35 +533,37 @@ main{max-width:none;min-width:0;margin:0;padding:94px 28px 40px;position:relativ
 <div id="profileLoginCard" class="card login-card">
 <!-- Additive Community login; activated only after the same-origin BFF is configured. -->
 <div id="bcCommunityLogin" class="hidden bc-community-login">
-  <h2>Mit Roblox anmelden</h2>
-  <p>Gib deinen Roblox-Benutzernamen ein. Anschließend stellst du selbst eine Beitrittsanfrage an unsere geschlossene Prüf-Community.</p>
+  <h2>Sign in with Roblox</h2>
+  <p>Enter your Roblox username. Then submit a join request yourself to our private verification community.</p>
   <form id="bcCommunityForm">
-    <label for="bcCommunityUsername">Roblox-Benutzername</label>
-    <input id="bcCommunityUsername" class="input" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="Benutzername, nicht Anzeigename" required>
-    <details class="bc-community-conditions"><summary>Bedingungen für diese Anmeldung</summary><p>Ich starte die Anmeldung selbst und nutze den angegebenen Roblox-Account selbst. Meine Community-Anfrage wird zur Prüfung gelesen und anschließend abgelehnt. Der Versuch läuft nach zwei Minuten ab. Dieses Verfahren bietet einen schwächeren Kontonachweis, weil Roblox die Anfrage keinem Website-Browser zuordnet.</p></details>
-    <label class="bc-community-terms"><input id="bcCommunityTerms" type="checkbox" required><span>Ich akzeptiere die Bedingungen für diese Anmeldung.</span></label>
-    <button id="bcCommunityContinue" class="btn" type="submit" disabled>Weiter</button>
+    <label for="bcCommunityUsername">Roblox username</label>
+    <input id="bcCommunityUsername" class="input" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" placeholder="Username, not your display name" required>
+    <details class="bc-community-conditions"><summary>Sign-in conditions</summary><p>I am starting this sign-in myself and using my own Roblox account. My community join request will be checked and then declined. The attempt expires after two minutes. This method provides weaker proof of account ownership because Roblox does not associate the join request with a particular website browser.</p></details>
+    <label class="bc-community-terms"><input id="bcCommunityTerms" type="checkbox" required><span>I accept these sign-in conditions.</span></label>
+    <button id="bcCommunityContinue" class="btn" type="submit" disabled>Continue</button>
   </form>
-  <details id="bcCommunityOwner" class="bc-community-conditions bc-community-owner">
-    <summary>Anmeldung für den Betreiber</summary>
-    <p>IchDerMeister0 besitzt beide Prüf-Communities. Melde dich hier mit dem Passwort deines bestehenden BloxyCentral-Kontos an. Verwende dafür kein Roblox-Passwort.</p>
+  <details id="bcCommunityOwner" class="bc-community-conditions bc-community-owner hidden">
+    <summary>Owner sign-in</summary>
+    <p>Enter the Supabase UID and the password of your existing BloxyCentral account. Do not use your Roblox password.</p>
     <form id="bcCommunityOwnerForm">
-      <label for="bcCommunityOwnerPassword">BloxyCentral-Passwort</label>
+      <label for="bcCommunityOwnerUid">Supabase UID</label>
+      <input id="bcCommunityOwnerUid" type="text" class="input" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="36" placeholder="Supabase user UUID" required>
+      <label for="bcCommunityOwnerPassword">BloxyCentral password</label>
       <input id="bcCommunityOwnerPassword" type="password" class="input" autocomplete="current-password" maxlength="1024" required>
-      <button id="bcCommunityOwnerSubmit" type="submit" class="btn alt" disabled>Betreiber anmelden</button>
+      <button id="bcCommunityOwnerSubmit" type="submit" class="btn alt" disabled>Sign in as owner</button>
     </form>
-    <p class="small">Wenn du das Passwort nicht kennst, setze es im Supabase-Projekt für dein bestehendes Betreiberkonto zurück.</p>
+    <p class="small">If you do not know your password, reset it for your existing account in the Supabase project.</p>
   </details>
   <div id="bcCommunityAttempt" class="hidden">
     <p id="bcCommunityAccount"></p>
-    <div class="bc-community-warning">Tritt nur bei, wenn du dich gerade selbst bei BloxyCentral einloggst. Wenn dir jemand anderes den Link geschickt hat, tritt NICHT bei.</div>
+    <div class="bc-community-warning">Only request to join if you are currently signing in to BloxyCentral yourself. If someone else sent you the link, DO NOT join.</div>
     <a id="bcCommunityJoin" class="btn bc-community-join" target="_blank" rel="noopener noreferrer">Join Verify Community on Roblox ↗</a>
-    <p class="bc-community-countdown">Verbleibend: <strong id="bcCommunityCountdown">2:00</strong></p>
-    <p class="small">Stelle in Roblox eine Beitrittsanfrage. Diese Seite prüft die Anfrage automatisch. Die Anfrage wird nach der Prüfung abgelehnt; du wirst kein Mitglied.</p>
-    <button id="bcCommunityCancel" class="btn alt" type="button">Versuch abbrechen</button>
+    <p class="bc-community-countdown">Time remaining: <strong id="bcCommunityCountdown">2:00</strong></p>
+    <p class="small">Submit a join request on Roblox. This page checks the request automatically. After verification, the request will be declined; you will not become a member.</p>
+    <button id="bcCommunityCancel" class="btn alt" type="button">Cancel attempt</button>
   </div>
   <p id="bcCommunityStatus" role="status" aria-live="polite"></p>
-  <button id="bcCommunityRetry" class="btn alt hidden" type="button">Erneut versuchen</button>
+  <button id="bcCommunityRetry" class="btn alt hidden" type="button">Try again</button>
 </div>
 
   <div class="login-intro"><div class="login-mark" aria-hidden="true"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div><div><h2>Sign in with Roblox</h2><p>Connect your existing account to BloxyCentral.</p></div></div>
@@ -611,12 +642,37 @@ main{max-width:none;min-width:0;margin:0;padding:94px 28px 40px;position:relativ
 </section>
 
 <!-- BC Home / Join Bots end -->
+
+<section id="page-catalog" class="hidden" aria-labelledby="bcCatalogHeading">
+  <div class="card bc-catalog-panel">
+    <div class="bc-catalog-heading">
+      <div>
+        <h2 id="bcCatalogHeading">Pet Catalog</h2>
+        <p class="small">Browse Huge and Titanic pets, their variants and values.</p>
+      </div>
+      <button id="bcCatalogRefresh" type="button" class="btn alt small">Refresh</button>
+    </div>
+    <div class="bc-catalog-filters">
+      <label class="bc-catalog-field"><span>Pet name</span><input id="bcCatalogSearch" class="input" type="search" placeholder="Search pets" autocomplete="off" maxlength="100"></label>
+      <label class="bc-catalog-field"><span>Category</span><select id="bcCatalogCategory" class="input"><option value="">All pets</option><option value="Huge">Huge</option><option value="Titanic">Titanic</option></select></label>
+      <label class="bc-catalog-field"><span>Variant</span><select id="bcCatalogVariant" class="input"><option value="">All variants</option></select></label>
+    </div>
+    <div id="bcCatalogStatus" class="small bc-catalog-status" role="status" aria-live="polite">Loading pets…</div>
+    <div id="bcCatalogGrid" class="bc-catalog-grid" aria-busy="false"></div>
+    <div class="bc-catalog-pagination" aria-label="Catalog pages">
+      <button id="bcCatalogPrev" class="btn alt small" type="button" disabled>Previous</button>
+      <span id="bcCatalogPage" class="small">Page 1</span>
+      <button id="bcCatalogNext" class="btn alt small" type="button" disabled>Next</button>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <aside class="chat-side" aria-label="Live chat"><div class="chat-head"><strong>Live Chat</strong><span class="online">● Online</span></div><div id="sideMessages" class="messages"></div><form id="sideChatForm" class="chat-form"><input id="sideChatInput" class="input" maxlength="200" placeholder="Message…"><button class="btn">➤</button></form></aside>
 </div>
 
-<nav class="mobile"><button data-mobile-page="home"><span>⌂</span>Home</button><button data-mobile-page="color-dice"><span>🎨</span>Color Dice</button><button data-mobile-page="coinflip"><span>🪙</span>Coinflip</button><button data-mobile-page="inventory"><span class="nav-mobile-icon"><svg class="nav-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9h14l1 11H4L5 9Z"></path><path d="M8 9V7.5a4 4 0 0 1 8 0V9"></path></svg></span>Inventory</button><button data-mobile-page="upgrader"><span class="nav-mobile-icon"><svg class="nav-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V4"></path><path d="m5 11 7-7 7 7"></path></svg></span>Upgrade</button><button data-mobile-page="chat"><span>💬</span>Chat</button><button data-mobile-page="profile"><span>👤</span>Profile</button><button id="adminMobileNav" data-mobile-page="admin" class="hidden"><span>🛡️</span>AP</button></nav>
+<nav class="mobile"><button data-mobile-page="home"><span>⌂</span>Home</button><button data-mobile-page="color-dice"><span>🎨</span>Color Dice</button><button data-mobile-page="coinflip"><span>🪙</span>Coinflip</button><button data-mobile-page="inventory"><span class="nav-mobile-icon"><svg class="nav-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9h14l1 11H4L5 9Z"></path><path d="M8 9V7.5a4 4 0 0 1 8 0V9"></path></svg></span>Inventory</button><button data-mobile-page="catalog"><span>🐾</span>Catalog</button><button data-mobile-page="upgrader"><span class="nav-mobile-icon"><svg class="nav-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V4"></path><path d="m5 11 7-7 7 7"></path></svg></span>Upgrade</button><button data-mobile-page="chat"><span>💬</span>Chat</button><button data-mobile-page="profile"><span>👤</span>Profile</button><button id="adminMobileNav" data-mobile-page="admin" class="hidden"><span>🛡️</span>AP</button></nav>
 
 <div id="joinConfirmBackdrop" class="modal-bg hidden"><div class="modal"><h2>Do you really want to join?</h2><div id="joinConfirmText" class="small"></div><div class="actions" style="margin-top:12px"><button id="joinConfirmButton" class="btn good">Confirm</button><button id="joinCancelButton" class="btn alt">Cancel</button></div></div></div>
 <div id="giftBackdrop" class="modal-bg hidden"><div class="modal"><div class="modal-head"><h2>🎁 Gift item</h2><button id="giftCloseButton" class="close">×</button></div><div id="giftItemSummary" class="notice"></div><div class="code-row"><input id="giftUsernameInput" class="input" placeholder="Roblox / BloxyCentral Username"><button id="giftSearchButton" class="btn alt">Search</button></div><div id="giftSearchResults" style="display:grid;gap:8px;margin-top:10px"></div><div class="divider"></div><input id="giftQuantityInput" class="input" type="number" min="1" step="1" value="1"><div id="giftRecipientSummary" class="small" style="margin-top:8px"></div><div class="actions" style="margin-top:12px"><button id="giftConfirmButton" class="btn good">Send gift</button><button id="giftCancelButton" class="btn alt">Cancel</button></div></div></div>
@@ -821,7 +877,7 @@ const T={en:{navDice:"Number Dice",navCreate:"Create",navInventory:"Inventory",n
 const state={lang:"en",page:"dice",session:null,user:null,profile:null,inventory:[],units:[],games:[],gamesLoading:false,createMode:"pets",createSel:new Set(),joinGame:null,joinMode:"pets",joinUnits:[],joinSel:new Set(),joinRange:{creatorValue:0,min:0,max:0,gems:0},pendingJoin:null,upMult:2,upSource:null,upRewards:[],upReward:null,chatTable:null,messages:[],giftItem:null,giftUser:null,loginCode:"",challenge:"",loginName:"",currentGame:null,rolling:new Map(),profiles:new Map(),hydrating:new Set(),channel:null,busy:{create:false,join:false,up:false,login:false,gift:false,chat:false},isAdmin:false,adminInventory:[],adminTarget:"",adminGems:0,moderation:null,overview:null};
 if(!window.supabase?.createClient)throw new Error("The Supabase SDK could not be loaded.");
 const db=window.supabase.createClient(CONFIG.url,CONFIG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{headers:{"x-client-info":"neondice-v11"}}});
-const $=id=>document.getElementById(id),clean=v=>String(v??"").trim(),low=v=>clean(v).toLowerCase(),n=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f,i=(v,f=0)=>Math.floor(n(v,f)),fmt=v=>new Intl.NumberFormat(state.lang==="de"?"de-DE":"en-US").format(n(v)),compact=v=>{const x=n(v,NaN);if(!Number.isFinite(x))return "—";const units=[[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]];for(let k=0;k<units.length;k++){const [size,suffix]=units[k];if(Math.abs(x)>=size){const rounded=Number((x/size).toFixed(1));if(Math.abs(rounded)>=1000&&k>0){const [nextSize,nextSuffix]=units[k-1];return new Intl.NumberFormat("en-US",{maximumFractionDigits:1}).format(Number((x/nextSize).toFixed(1)))+nextSuffix}return new Intl.NumberFormat("en-US",{maximumFractionDigits:1}).format(rounded)+suffix}}return fmt(Math.round(x))},sleep=ms=>new Promise(r=>setTimeout(r,ms)),uid=()=>state.user?.id||state.session?.user?.id||null,authed=()=>!!uid(),gems=()=>Math.max(0,i(state.profile?.gems??state.profile?.gem_balance??0)),uname=()=>state.profile?.roblox_username||state.profile?.username||state.user?.user_metadata?.roblox_username||"Player";
+const $=id=>document.getElementById(id),clean=v=>String(v??"").trim(),low=v=>clean(v).toLowerCase(),n=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f,i=(v,f=0)=>Math.floor(n(v,f)),fmt=v=>compact(n(v)),compact=v=>{const x=n(v,NaN);if(!Number.isFinite(x))return "—";const units=[[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]];for(let k=0;k<units.length;k++){const [size,suffix]=units[k];if(Math.abs(x)>=size){const rounded=Number((x/size).toFixed(1));if(Math.abs(rounded)>=1000&&k>0){const [nextSize,nextSuffix]=units[k-1];return new Intl.NumberFormat("en-US",{maximumFractionDigits:1}).format(Number((x/nextSize).toFixed(1)))+nextSuffix}return new Intl.NumberFormat("en-US",{maximumFractionDigits:1}).format(rounded)+suffix}}return String(Math.round(x))},sleep=ms=>new Promise(r=>setTimeout(r,ms)),uid=()=>state.user?.id||state.session?.user?.id||null,authed=()=>!!uid(),gems=()=>Math.max(0,i(state.profile?.gems??state.profile?.gem_balance??0)),uname=()=>state.profile?.roblox_username||state.profile?.username||state.user?.user_metadata?.roblox_username||"Player";
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(s){const e=$("toast");e.textContent=clean(s);e.classList.remove("hidden");clearTimeout(window.__toast);window.__toast=setTimeout(()=>e.classList.add("hidden"),3200)}
 function missingRpc(e){const m=low(e?.message||e);return m.includes("could not find")||m.includes("schema cache")||m.includes("does not exist")||m.includes("pgrst202")||m.includes("parameter")||m.includes("argument")}
@@ -831,7 +887,7 @@ function avatarUrl(p){return clean(p?.avatar_url||p?.roblox_avatar_url||p?.heads
 function renderAvatar(el,url,name,robloxId=""){if(!el)return;const sources=[clean(url),headshot(robloxId)].filter(Boolean);el.innerHTML="";if(!sources.length){el.textContent=(name||"?")[0]?.toUpperCase()||"?";return}const im=document.createElement("img");let idx=0;im.alt=name||"Roblox Avatar";im.loading="lazy";im.onerror=()=>{if(idx<sources.length)im.src=sources[idx++];else{el.innerHTML="";el.textContent=(name||"?")[0]?.toUpperCase()||"?"}};el.appendChild(im);im.src=sources[idx++]}
 async function rpc(names,args){let last;for(const name of names)for(const a of args){const r=await db.rpc(name,a);if(!r.error)return{name,data:r.data};last=r.error;if(missingRpc(r.error))continue;throw r.error}throw last||new Error("RPC not found")}
 function applyLang(){state.lang="en";document.documentElement.lang="en";localStorage.setItem("nd_lang","en");document.querySelectorAll("[data-i18n]").forEach(e=>{const v=T.en[e.dataset.i18n];if(v)e.textContent=v})}
-function showPage(p){const pages=["dice","create","inventory","join","upgrader","chat","profile","ranks","admin"];if(!pages.includes(p))p="dice";state.page=p;pages.forEach(x=>$(`page-${x}`)?.classList.toggle("hidden",x!==p));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));document.querySelectorAll("[data-mobile-page]").forEach(b=>b.classList.toggle("active",b.dataset.mobilePage===p));$("pageTitle").textContent={dice:"Number Dice",create:"Create match",inventory:"Inventory",join:"Join",upgrader:"Upgrader",chat:"Chat",profile:"Profile",ranks:"Ranks",admin:"Admin Panel"}[p];if(p==="admin"&&!state.isAdmin){showPage("dice");return}if(p==="admin")adminSearch();if(p==="dice"){loadOverview();loadGames()}if(p==="create"){if(!needLogin())return;Promise.allSettled([loadProfile(),loadInventory()]).then(renderCreate)}if(p==="inventory"){if(!needLogin())return;loadInventory()}if(p==="upgrader"){if(!needLogin())return;loadInventory().then(renderUpgrader)}if(p==="chat")loadMessages();if(p==="profile"){renderProfile();if(authed())Promise.allSettled([loadInventory(),loadHistory()])}}
+function showPage(p){const pages=["dice","create","inventory","join","upgrader","chat","profile","ranks","admin","catalog"];if(!pages.includes(p))p="dice";state.page=p;pages.forEach(x=>$(`page-${x}`)?.classList.toggle("hidden",x!==p));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));document.querySelectorAll("[data-mobile-page]").forEach(b=>b.classList.toggle("active",b.dataset.mobilePage===p));$("pageTitle").textContent={dice:"Number Dice",create:"Create match",inventory:"Inventory",catalog:"Pet Catalog",join:"Join",upgrader:"Upgrader",chat:"Chat",profile:"Profile",ranks:"Ranks",admin:"Admin Panel"}[p];if(p==="admin"&&!state.isAdmin){showPage("dice");return}if(p==="admin")adminSearch();if(p==="catalog")window.bcPetCatalog?.open();if(p==="dice"){loadOverview();loadGames()}if(p==="create"){if(!needLogin())return;Promise.allSettled([loadProfile(),loadInventory()]).then(renderCreate)}if(p==="inventory"){if(!needLogin())return;loadInventory()}if(p==="upgrader"){if(!needLogin())return;loadInventory().then(renderUpgrader)}if(p==="chat")loadMessages();if(p==="profile"){renderProfile();if(authed())Promise.allSettled([loadInventory(),loadHistory()])}}
 function needLogin(){if(authed())return true;toast("Please sign in first.");showPage("profile");return false}
 function normProfile(r){if(!r)return null;const rid=r.roblox_id||r.roblox_user_id||"";return{...r,id:r.id||r.user_id||uid(),user_id:r.user_id||r.id||uid(),username:r.username||r.display_name||r.roblox_username||"Player",roblox_username:r.roblox_username||r.roblox_name||r.username||"",roblox_id:rid,avatar_url:clean(r.avatar_url||r.roblox_avatar_url||r.headshot_url||r.thumbnail_url||headshot(rid)),gems:Math.max(0,i(r.gems??r.gem_balance??0)),games_played:Math.max(0,i(r.games_played??0)),games_won:Math.max(0,i(r.games_won??0)),wagered_gems:Math.max(0,i(r.wagered_gems??0)),win_rate:n(r.win_rate,NaN)}}
 async function loadSession(){const r=await db.auth.getSession();if(r.error)throw r.error;state.session=r.data.session||null;state.user=state.session?.user||null;if(state.session){const g=await db.auth.getUser();if(g.error){await db.auth.signOut();state.session=null;state.user=null}else state.user=g.data.user||state.user}}
@@ -843,7 +899,7 @@ function rankInfo(total){let r=0;for(const x of RANKS)if(total>=x.t)r=x.r;const 
 function renderProfile(){const ok=!!(state.user&&state.profile);$("profileLoginCard").classList.toggle("hidden",ok);$("profileShell").classList.toggle("hidden",!ok);if(!ok){ownerField();return}const p=state.profile,g=i(p.games_played),w=i(p.games_won),rate=Number.isFinite(p.win_rate)?p.win_rate:(g?w/g*100:0),ri=rankInfo(i(p.wagered_gems));renderAvatar($("profileAvatar"),avatarUrl(p),uname(),p.roblox_id);$("profileName").textContent=p.username||uname();$("profileRankTag").textContent=`🏆 Rank ${ri.r}`;$("profileRobloxTag").textContent=`Roblox: ${uname()}`;$("profileGames").textContent=fmt(g);$("profileWins").textContent=fmt(w);$("profileWinRate").textContent=`${rate.toFixed(2)}%`;$("profileWagered").textContent=fmt(p.wagered_gems);$("profileRankBadge").textContent=ri.r;$("profileRankName").textContent=`Rank ${ri.r}`;$("profileRankPercent").textContent=`${Math.round(ri.p)}%`;$("profileRankProgress").style.width=`${ri.p}%`;$("profileRankText").textContent=ri.next?`${fmt(p.wagered_gems)} / ${fmt(ri.next)} wagered Gems`:"Max Rank";$("profileUsernameInput").value=p.username||uname();renderPreview()}
 async function saveProfile(){const name=clean($("profileUsernameInput").value);if(name.length<3||name.length>24)return toast("Display name must be 3 to 24 characters.");try{await rpc(["neondice_update_username","update_profile_username"],[{p_username:name},{username:name}]);await loadProfile();toast("Profile saved.")}catch(e){toast(err(e))}}
 async function logout(){await db.auth.signOut();Object.assign(state,{session:null,user:null,profile:null,inventory:[],units:[],games:[]});state.createSel.clear();state.joinSel.clear();state.profiles.clear();renderProfile();renderInventory();renderCreateInventory();updateTop();updateGems();showPage("profile")}
-function ownerField(){$("ownerUidWrap").classList.toggle("hidden",low($("robloxUsername").value)!==low(CONFIG.owner))}
+function ownerField(){$("ownerUidWrap").classList.add("hidden")}
 async function edge(names,body){let last;for(const name of names){try{const r=await fetch(`${CONFIG.url}/functions/v1/${name}`,{method:"POST",headers:{"Content-Type":"application/json","apikey":CONFIG.key},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(r.status===404){last=Object.assign(new Error(d.error||d.message||"not found"),{status:r.status});continue}if(!r.ok||d.success===false)throw Object.assign(new Error(d.error||d.message||`HTTP ${r.status}`),{status:r.status});return d}catch(e){last=e}}throw last}
 function loginMessage(error) {
   const message = low(error?.message || error?.error || error || "");
@@ -930,7 +986,7 @@ async function generateCode() {
   const owner = low(name) === low(CONFIG.owner);
   const ownerUid = clean($("ownerUid").value);
   if (!/^[A-Za-z0-9_]{3,20}$/.test(name)) { $("loginStatus").textContent = "Enter your Roblox account username (3–20 letters, numbers or underscores), not its display name."; return; }
-  if (owner && !ownerUid) { $("loginStatus").textContent = "Please enter the owner UID."; return; }
+  if (owner) { $("loginStatus").textContent = "Owner sign-in requires the Community sign-in form."; return; }
   if (state.loginCode && state.challenge && low(state.loginName) === low(name) && state.loginExpiresAt > Date.now()) {
     showLoginChallenge();
     $("loginStatus").textContent = "Your current code is still valid. Save it in your Roblox bio, then verify below.";
@@ -982,7 +1038,7 @@ async function verifyBio() {
   const name = state.loginName;
   const owner = low(name) === low(CONFIG.owner);
   const ownerUid = clean($("ownerUid").value);
-  if (owner && !ownerUid) { $("loginStatus").textContent = "Please enter the owner UID."; return; }
+  if (owner) { $("loginStatus").textContent = "Owner sign-in requires the Community sign-in form."; return; }
   const code = state.loginCode;
   const challenge = state.challenge;
   setLoginBusy(true);
@@ -1010,7 +1066,7 @@ async function verifyBio() {
 
 function classify(r){const h=low([r.item_type,r.type,r.category,r.rarity,r.variant,r.item_name,r.name].filter(Boolean).join(" "));if(h.includes("titanic"))return"Titanic";if(h.includes("titan"))return"Titan";if(h.includes("huge"))return"Huge";return clean(r.item_type||r.type||r.category||"Pet")}
 function eligible(x){return ["huge","titan","titanic"].includes(low(x.item_type))&&Number(x.quantity)>0}
-function normItem(r,idx){const itemName=r.item_name??r.name??r.pet_name??"Pet",variant=r.variant??r.rarity??"Normal";const embedded=itemImage(itemName,variant);return{raw:r,id:r.id??r.inventory_id??r.user_inventory_id??r.item_id??`i-${idx}`,item_id:r.item_id??r.catalog_item_id??r.pet_id??null,catalog_item_id:r.catalog_item_id??r.item_id??r.pet_id??null,item_name:itemName,quantity:Math.max(1,i(r.quantity??r.count??1,1)),gem_value:Math.max(0,i(r.gem_value??r.value??r.item_value??0)),variant,item_type:classify(r),image_url:embedded||clean(r.image_url||r.normal_image_url||r.icon_url||r.thumbnail_url||"")}}
+function normItem(r,idx){const itemName=r.item_name??r.name??r.pet_name??"Pet",variant=r.variant??r.rarity??"Normal";const embedded=itemImage(itemName,variant);return{raw:r,id:r.id??r.inventory_id??r.user_inventory_id??r.item_id??`i-${idx}`,item_id:r.item_id??r.catalog_item_id??r.pet_id??null,catalog_item_id:r.catalog_item_id??r.item_id??r.pet_id??null,item_name:itemName,quantity:Math.max(1,i(r.quantity??r.count??1,1)),gem_value:Math.max(0,i(r.gem_value??r.value??r.item_value??0)),variant,item_type:classify(r),image_url:clean(r.image_url||r.normal_image_url||r.icon_url||r.thumbnail_url||"")||embedded}}
 function buildUnits(items){const out=[];for(const item of items)for(let k=0;k<item.quantity&&out.length<CONFIG.maxUnits;k++)out.push({key:`${item.id}::${k}`,inventory_id:item.id,item_id:item.item_id,catalog_item_id:item.catalog_item_id,item_name:item.item_name,gem_value:item.gem_value,variant:item.variant,item_type:item.item_type,image_url:item.image_url,unit_index:k,quantity:item.quantity});return out}
 async function loadInventory(){if(!authed()){state.inventory=[];state.units=[];renderInventory();renderCreateInventory();return}let data=null;for(const name of ["get_my_inventory","get_my_inventory_v2"]){const r=await db.rpc(name);if(!r.error&&Array.isArray(r.data)){data=r.data;break}if(r.error&&!missingRpc(r.error))break}if(!data){const r=await db.from("inventory").select("*").eq("user_id",uid()).order("created_at",{ascending:false});data=r.error?[]:(r.data||[])}state.inventory=data.map(normItem).filter(x=>!["spielpunkte","game points","game_points","gems","gem"].includes(low(x.item_name)));state.units=buildUnits(state.inventory.filter(eligible));renderInventory();renderCreateInventory();renderPreview();renderJoin();renderUpgrader();renderCreate();loadOverview()}
 function icon(x){return x.image_url?`<span class="item-icon"><img src="${esc(x.image_url)}" alt=""></span>`:`<span class="item-icon">🐱</span>`}
@@ -1020,7 +1076,7 @@ function setCreateMode(m){state.createMode=m;$("createModePets").classList.toggl
 function selectedValue(set,units){let total=0;for(const key of set){const u=units.find(x=>x.key===key);if(u)total+=u.gem_value}return total}
 function selectedIds(set,units){return[...set].map(k=>units.find(x=>x.key===k)?.inventory_id).filter(v=>v!=null)}
 function renderCreateInventory(){const b=$("createInventory");b.innerHTML="";if(!state.units.length){b.innerHTML='<div class="item">No Huge/Titan pets</div>';return}for(const u of state.units){const sel=state.createSel.has(u.key);b.appendChild(unitCard(u,sel,()=>{sel?state.createSel.delete(u.key):state.createSel.add(u.key);renderCreateInventory();renderCreate()}))}}
-function renderCreate(){const ok=authed();$("createAuthNotice").classList.toggle("hidden",ok);$("createReadyNotice").classList.toggle("hidden",!ok);$("createMatchButton").disabled=!ok||state.busy.create;if(state.createMode==="gems"){const v=Math.max(0,i($("gemStakeInput").value));$("createSummary").textContent=v?`💎 Gem-Match · ${fmt(v)} Gems`:"💎 Mindestens 1 Gem einsetzen."}else $("createSummary").textContent=state.createSel.size?`🐱 ${state.createSel.size} Pet(s) · Gesamtwert ${fmt(selectedValue(state.createSel,state.units))}`:"🐱 Select at least one pet."}
+function renderCreate(){const ok=authed();$("createAuthNotice").classList.toggle("hidden",ok);$("createReadyNotice").classList.toggle("hidden",!ok);$("createMatchButton").disabled=!ok||state.busy.create;if(state.createMode==="gems"){const v=Math.max(0,i($("gemStakeInput").value));$("createSummary").textContent=v?`💎 Gem-Match · ${fmt(v)} Gems`:"💎 Mindestens 1 Gem einsetzen."}else $("createSummary").textContent=state.createSel.size?`🐱 ${state.createSel.size} Pet(s) · Totalwert ${fmt(selectedValue(state.createSel,state.units))}`:"🐱 Select at least one pet."}
 /* IMPORTANT CREATE FIX: exact backend signature */
 async function createMatch(){if(!needLogin()||!moderationGuard()||state.busy.create)return;$("createError").classList.add("hidden");const gemMode=state.createMode==="gems",gemStake=gemMode?Math.max(0,i($("gemStakeInput").value)):0,inventoryIds=gemMode?[]:selectedIds(state.createSel,state.units);if(gemMode&&gemStake<1)return showCreateError("Mindestens 1 Gem einsetzen.");if(gemMode&&gemStake>gems())return showCreateError("Not enough Gems.");if(!gemMode&&!inventoryIds.length)return showCreateError("Select at least one pet.");state.busy.create=true;renderCreate();try{const exactArgs={p_gem_stake:gemStake,p_inventory_ids:inventoryIds};const primary=await db.rpc("create_dice_game",exactArgs);let data;if(!primary.error)data=primary.data;else if(missingRpc(primary.error)){const fb=await db.rpc("create_dice_game_with_items",exactArgs);if(fb.error)throw fb.error;data=fb.data}else throw primary.error;state.currentGame=normGame(Array.isArray(data)?data[0]:data);state.createSel.clear();$("gemStakeInput").value="0";await Promise.allSettled([loadProfile(),loadInventory(),loadGames()]);if(state.currentGame)renderGame(state.currentGame);showPage("dice");toast("Match erstellt.")}catch(e){showCreateError(err(e))}finally{state.busy.create=false;renderCreate()}}
 function showCreateError(s){$("createError").textContent=s;$("createError").classList.remove("hidden")}
@@ -1042,14 +1098,14 @@ async function loadGames(){
     state.gamesLoading=false;
   }
 }
-function renderGames(){const b=$("games");b.innerHTML="";const now=Date.now();const list=state.games.filter(g=>{if(["cancelled","deleted"].includes(g.status))return false;if(["finished","completed"].includes(g.status)){const at=Date.parse(g.finished_at||g.updated_at||g.created_at);return Number.isFinite(at)&&now-at<15000}return true});if(!list.length){b.innerHTML='<div class="small">No games yet.</div>';return}for(const g of list){const d=document.createElement("div");d.className="card game";d.innerHTML=`<div><h3>🎲 ${esc(g.name||"BloxyCentral Match")}</h3><div class="game-meta"><span class="mini-avatar">?</span><span>${esc(g.player1_name)} vs ${esc(g.player2_name)}</span></div><div class="chips"><span class="chip">${g.bet_type==="gems"?`💎 ${fmt(g.creator_stake)} Gems`:`🐱 Pet-Wert ${fmt(g.creator_item_value)}`}</span><span class="chip">${esc(g.status)}</span></div></div><div class="actions"></div>`;const mini=d.querySelector(".mini-avatar");if(g.player1_avatar_url)renderAvatar(mini,g.player1_avatar_url,g.player1_name,g.player1_roblox_id||"");else if(g.player1_id)publicProfile(g.player1_id).then(p=>p&&renderAvatar(mini,avatarUrl(p),g.player1_name,p.roblox_id));const a=d.querySelector(".actions");const fair=document.createElement("button");fair.className="btn alt small";fair.textContent="🛡️ Provably Fair";fair.onclick=()=>openFairness(g.id);a.appendChild(fair);if(g.status==="open"&&!g.player2_id){const j=document.createElement("button");j.className="btn small";j.textContent="Join";j.onclick=()=>prepareJoin(g);a.appendChild(j)}const o=document.createElement("button");o.className="btn alt small";o.textContent="Open";o.onclick=()=>{state.currentGame=g;renderGame(g);showPage("dice");if(g.status==="rolling")roll(g)};a.appendChild(o);b.appendChild(d)}}
+function renderGames(){const b=$("games");b.innerHTML="";const now=Date.now();const list=state.games.filter(g=>{if(["cancelled","deleted"].includes(g.status))return false;if(["finished","completed"].includes(g.status)){const at=Date.parse(g.finished_at||g.updated_at||g.created_at);return Number.isFinite(at)&&now-at<15000}return true});if(!list.length){b.innerHTML='<div class="small">No games yet.</div>';return}for(const g of list){const d=document.createElement("div");d.className="card game";d.innerHTML=`<div><h3>🎲 ${esc(g.name||"BloxyCentral Match")}</h3><div class="game-meta"><span class="mini-avatar">?</span><span>${esc(g.player1_name)} vs ${esc(g.player2_name)}</span></div><div class="chips"><span class="chip">${g.bet_type==="gems"?`💎 ${fmt(g.creator_stake)} Gems`:`🐱 Pet value ${fmt(g.creator_item_value)}`}</span><span class="chip">${esc(g.status)}</span></div></div><div class="actions"></div>`;const mini=d.querySelector(".mini-avatar");if(g.player1_avatar_url)renderAvatar(mini,g.player1_avatar_url,g.player1_name,g.player1_roblox_id||"");else if(g.player1_id)publicProfile(g.player1_id).then(p=>p&&renderAvatar(mini,avatarUrl(p),g.player1_name,p.roblox_id));const a=d.querySelector(".actions");const fair=document.createElement("button");fair.className="btn alt small";fair.textContent="🛡️ Provably Fair";fair.onclick=()=>openFairness(g.id);a.appendChild(fair);if(g.status==="open"&&!g.player2_id){const j=document.createElement("button");j.className="btn small";j.textContent="Join";j.onclick=()=>prepareJoin(g);a.appendChild(j)}const o=document.createElement("button");o.className="btn alt small";o.textContent="Open";o.onclick=()=>{state.currentGame=g;renderGame(g);showPage("dice");if(g.status==="rolling")roll(g)};a.appendChild(o);b.appendChild(d)}}
 async function prepareJoin(g){if(!needLogin()||!moderationGuard())return;state.joinGame=g;state.joinMode=g.bet_type;state.joinSel.clear();state.joinUnits=[...state.units];state.joinRange={creatorValue:g.creator_item_value,min:Math.ceil(g.creator_item_value*.95),max:Math.floor(g.creator_item_value*1.1),gems:g.creator_stake};$("joinGameHeadline").textContent=`${g.player1_name} · ${g.name||"BloxyCentral Match"}`;showPage("join");renderJoin()}
 function renderJoin(){const pet=state.joinMode!=="gems";$("joinPetMode").classList.toggle("hidden",!pet);$("joinGemMode").classList.toggle("hidden",pet);$("joinPetSummary").classList.toggle("hidden",!pet);$("joinBetType").textContent=pet?"🐱 Pet Match":"💎 Gem Match";if(pet)renderJoinInventory();else{$("joinGemStakeLarge").textContent=fmt(state.joinRange.gems);$("joinGemBalanceLarge").textContent=fmt(gems())}renderJoinSummary()}
 function renderJoinInventory(){const b=$("joinInventory");b.innerHTML="";for(const u of state.joinUnits){const sel=state.joinSel.has(u.key);b.appendChild(unitCard(u,sel,()=>{sel?state.joinSel.delete(u.key):state.joinSel.add(u.key);renderJoinInventory();renderJoinSummary()}))}}
 function joinVal(){return selectedValue(state.joinSel,state.joinUnits)}function joinValid(){return state.joinMode==="gems"?state.joinRange.gems>0&&gems()>=state.joinRange.gems:state.joinSel.size&&joinVal()>=state.joinRange.min&&joinVal()<=state.joinRange.max}
 function renderJoinSummary(){const r=state.joinRange,v=joinVal();$("joinCreatorValue").textContent=`💎 ${fmt(r.creatorValue)}`;$("joinAllowedRange").textContent=`${fmt(r.min)} – ${fmt(r.max)}`;$("joinSelectedValue").textContent=`💎 ${fmt(v)}`;$("joinRequiredGems").textContent=`💎 ${fmt(r.gems)}`;$("joinRangeProgress").style.width=`${r.max?Math.max(0,Math.min(100,v/r.max*100)):0}%`;$("joinRangeStatus").textContent=state.joinMode==="gems"?"":v<r.min?`Need ${fmt(r.min-v)} more value.`:v>r.max?"Selection is too high.":"✓ Selection is valid.";$("joinContinueButton").disabled=!joinValid()}
 function autoSelect(){const u=state.joinUnits.filter(x=>x.gem_value>0),min=state.joinRange.min,max=state.joinRange.max;if(!u.length)return toast("No matching selection.");let best=null;for(const x of u)if(x.gem_value>=min&&x.gem_value<=max){best=[x.key];break}if(!best){for(let a=0;a<Math.min(u.length,180)&&!best;a++)for(let b=a+1;b<Math.min(u.length,180);b++){const s=u[a].gem_value+u[b].gem_value;if(s>=min&&s<=max){best=[u[a].key,u[b].key];break}}}if(!best)return toast("Auto Select could not find a suitable match.");state.joinSel=new Set(best);renderJoin()}
-function openJoinConfirm(){if(!joinValid())return toast("Invalid join selection.");state.pendingJoin={id:state.joinGame.id,ids:state.joinMode==="gems"?[]:selectedIds(state.joinSel,state.joinUnits),gems:state.joinRange.gems};$("joinConfirmText").innerHTML=state.joinMode==="gems"?`Einsatz: <strong>${fmt(state.pendingJoin.gems)} Gems</strong>`:`Pets: <strong>${state.joinSel.size}</strong>`;$("joinConfirmBackdrop").classList.remove("hidden")}
+function openJoinConfirm(){if(!joinValid())return toast("Invalid join selection.");state.pendingJoin={id:state.joinGame.id,ids:state.joinMode==="gems"?[]:selectedIds(state.joinSel,state.joinUnits),gems:state.joinRange.gems};$("joinConfirmText").innerHTML=state.joinMode==="gems"?`Stake: <strong>${fmt(state.pendingJoin.gems)} Gems</strong>`:`Pets: <strong>${state.joinSel.size}</strong>`;$("joinConfirmBackdrop").classList.remove("hidden")}
 async function confirmJoin(){
   if(!moderationGuard()||!state.pendingJoin)return;
   const p=state.pendingJoin;
@@ -1190,7 +1246,7 @@ function recoverRolling(){
     if(g.status==="rolling"&&(String(g.player1_id)===String(uid())||String(g.player2_id)===String(uid())))roll(g);
   }
 }
-function normReward(r,idx){const id=r.target_catalog_item_id??r.catalog_item_id??r.item_id??r.pet_id??r.id??null,name=r.reward_name??r.item_name??r.pet_name??r.name??"Reward",variant=r.variant??r.rarity??"Normal";return{catalog_item_id:id,name,gem_value:Math.max(0,i(r.gem_value??r.value??r.item_value??r.target_value??0)),quantity:Math.max(0,i(r.available_quantity??r.quantity??1)),image_url:itemImage(name,variant)||clean(r.image_url||r.normal_image_url||r.icon_url||""),item_type:classify(r),variant,key:String(id??`r-${idx}`)}}
+function normReward(r,idx){const id=r.target_catalog_item_id??r.catalog_item_id??r.item_id??r.pet_id??r.id??null,name=r.reward_name??r.item_name??r.pet_name??r.name??"Reward",variant=r.variant??r.rarity??"Normal";return{catalog_item_id:id,name,gem_value:Math.max(0,i(r.gem_value??r.value??r.item_value??r.target_value??0)),quantity:Math.max(0,i(r.available_quantity??r.quantity??1)),image_url:clean(r.image_url||r.normal_image_url||r.icon_url||"")||itemImage(name,variant),item_type:classify(r),variant,key:String(id??`r-${idx}`)}}
 async function loadRewards(){state.upRewards=[];state.upReward=null;const src=state.inventory.find(x=>String(x.id)===String(state.upSource));if(!src)return renderUpgrader();let data=null;try{const r=await rpc(["get_upgrader_target_rewards_for_source"],[{p_inventory_id:src.id,p_multiplier:state.upMult},{p_source_inventory_id:src.id,p_multiplier:state.upMult}]);data=r.data}catch{}if(!Array.isArray(data)||!data.length){const v=await db.from("upgrader_target_pets").select("*").limit(2500);if(!v.error)data=v.data||[]}state.upRewards=(data||[]).map(normReward).filter(x=>x.catalog_item_id&&x.quantity>0);renderUpgrader()}
 function renderUpgrader(){const s=$("upgradeSourceList"),r=$("upgradeRewardList");$("upgraderSessionNotice").classList.toggle("hidden",!authed());$("multiplier2").classList.toggle("active",state.upMult===2);$("multiplier4").classList.toggle("active",state.upMult===4);s.innerHTML="";for(const x of state.inventory){const d=document.createElement("div"),sel=String(x.id)===String(state.upSource);d.className=`choice ${sel?"selected":""}`;d.innerHTML=`<div class="choice-icon">${x.image_url?`<img src="${esc(x.image_url)}">`:"🐱"}</div><div><strong>${esc(x.item_name)}</strong><div class="small">💎 ${fmt(x.gem_value)} · ×${fmt(x.quantity)}</div></div>`;const b=document.createElement("button");b.className="btn alt small";b.textContent=sel?"✓":"Select";b.onclick=async()=>{state.upSource=x.id;state.upReward=null;renderUpgrader();await loadRewards()};d.appendChild(b);s.appendChild(d)}r.innerHTML="";for(const x of state.upRewards){const d=document.createElement("div"),sel=String(x.catalog_item_id)===String(state.upReward);d.className=`choice ${sel?"selected":""}`;d.innerHTML=`<div class="choice-icon">${x.image_url?`<img src="${esc(x.image_url)}">`:"🎁"}</div><div><strong>${esc(x.name)}</strong><div class="small">💎 ${fmt(x.gem_value)} · ${esc(x.variant)}</div></div>`;const b=document.createElement("button");b.className="btn alt small";b.textContent=sel?"✓":"Select";b.onclick=()=>{state.upReward=x.catalog_item_id;renderUpgrader()};d.appendChild(b);r.appendChild(d)}const src=state.inventory.find(x=>String(x.id)===String(state.upSource)),rew=state.upRewards.find(x=>String(x.catalog_item_id)===String(state.upReward));$("upgradeSelectionSummary").textContent=src&&rew?`${src.item_name} → ×${state.upMult} → ${rew.name}`:src?"Choose a reward now.":"Select an item first.";$("startUpgradeButton").disabled=!src||!rew||state.busy.up}
 async function startUpgrade(){if(!moderationGuard())return;const src=state.inventory.find(x=>String(x.id)===String(state.upSource)),rew=state.upRewards.find(x=>String(x.catalog_item_id)===String(state.upReward));if(!src||!rew)return toast("Select an item and a reward.");state.busy.up=true;renderUpgrader();try{const args={p_inventory_id:src.id,p_multiplier:state.upMult,p_target_catalog_item_id:rew.catalog_item_id};let r=await db.rpc("upgrader_roll_v3",args);if(r.error&&missingRpc(r.error))r=await db.rpc("play_upgrade",args);if(r.error)throw r.error;const d=Array.isArray(r.data)?r.data[0]||{}:r.data||{},won=!!(d.won??d.win??d.is_win??(low(d.result)==="win"));$("upgradeNeedle").style.transform=`rotate(${1440+(won?30:200)+Math.floor(Math.random()*100)}deg)`;await sleep(2850);$("upgradeResult").textContent=won?`GEWINN · ${d.reward_name||rew.name}`:"VERLOREN";$("upgradeResult").style.color=won?"var(--green)":"var(--red)";await Promise.allSettled([loadInventory(),loadProfile()]);state.upSource=null;state.upReward=null;state.upRewards=[]}catch(e){$("upgradeResult").textContent=err(e);$("upgradeResult").style.color="var(--red)"}finally{state.busy.up=false;renderUpgrader()}}
@@ -1217,7 +1273,7 @@ async function adminCall(body){if(!state.isAdmin||!authed())throw new Error("Adm
 async function runAdminModeration(action){if(!state.isAdmin||!authed())return toast("Admin authorization required.");const username=clean($("adminTargetUsername").value);if(!/^[A-Za-z0-9_]{1,20}$/.test(username))return toast("Enter the target Roblox username above first.");const labels={timeout_5m:"apply a 5-minute timeout to",logout:"log out",ban:"permanently ban"};const verb=labels[action]||action;if(!confirm(`Are you sure you want to ${verb} ${username}?`))return;$("adminModerationStatus").textContent="Waiting for Supabase…";["adminTimeoutButton","adminLogoutButton","adminBanButton"].forEach(id=>$(id).disabled=true);try{const result=await adminCall({action,username,reason:clean($("adminReasonInput").value)});$("adminModerationStatus").textContent=`Success: ${action.replaceAll("_"," ")} · ${result.username||username}`;toast(`Moderation action completed: ${action.replaceAll("_"," ")}`)}catch(e){$("adminModerationStatus").textContent=err(e);toast(err(e))}finally{["adminTimeoutButton","adminLogoutButton","adminBanButton"].forEach(id=>$(id).disabled=false)}}
 async function adminSearch(){if(!state.isAdmin)return;state.adminTarget="";state.adminGems=0;$("adminTargetSummary").classList.add("hidden");$("adminGemTransferButton").disabled=true;const username=clean($("adminTargetUsername").value);if(!/^[A-Za-z0-9_]{1,20}$/.test(username)){$("adminStatus").textContent="Enter a valid Roblox username.";$("adminInventoryList").innerHTML="";return}$("adminStatus").textContent="Loading inventory…";$("adminInventoryList").innerHTML="";try{const d=await adminCall({action:"get_inventory",username});state.adminTarget=d.user?.username||username;state.adminGems=Math.max(0,i(d.user?.gems??0));state.adminInventory=Array.isArray(d.items)?d.items:[];$("adminTargetGems").textContent=fmt(state.adminGems);$("adminTargetSummary").classList.remove("hidden");$("adminGemTransferButton").disabled=false;$("adminStatus").textContent=`Inventory for ${state.adminTarget} · ${state.adminInventory.length} item stacks`;renderAdminInventory()}catch(e){state.adminInventory=[];$("adminStatus").textContent=err(e);renderAdminInventory()}}
 async function adminTransferGems(){if(!state.isAdmin||!state.adminTarget)return toast("View a user's inventory first.");const recipient=clean($("adminRecipientUsername").value),amount=Number($("adminGemAmount").value);if(!/^[A-Za-z0-9_]{1,20}$/.test(recipient))return toast("Enter a valid recipient Roblox username.");if(!Number.isSafeInteger(amount)||amount<1)return toast("Enter a positive whole number of Gems.");if(!confirm("Transfer "+fmt(amount)+" Gems from "+state.adminTarget+" to "+recipient+"? Current balance: "+fmt(state.adminGems)+" Gems."))return;const button=$("adminGemTransferButton");button.disabled=true;$("adminGemStatus").textContent="Transferring Gems…";try{await adminCall({action:"transfer_gems",username:state.adminTarget,recipient_username:recipient,amount});toast("Gems transferred successfully.");$("adminGemStatus").textContent="Transfer complete. The balance has been refreshed.";await adminSearch()}catch(e){$("adminGemStatus").textContent=err(e);toast(err(e))}finally{button.disabled=!state.adminTarget}}
-function renderAdminInventory(){const b=$("adminInventoryList");b.innerHTML="";if(!state.adminInventory.length){b.innerHTML='<div class="small">No inventory items found.</div>';return}for(const it of state.adminInventory){const d=document.createElement("div");d.className="choice";const im=it.image_url?`<img src="${esc(itemImage(it.item_name,it.variant)||it.image_url)}" alt="">`:"🎒";d.innerHTML=`<div class="choice-icon">${im}</div><div><strong>${esc(it.item_name)}</strong><div class="small">${esc(it.variant||"Normal")} · ×${fmt(it.quantity)} · 💎 ${fmt(it.gem_value)}</div><div class="small">ID ${esc(it.id)}</div></div><div class="actions"><input class="input adminQty" type="number" min="1" max="${Math.max(1,i(it.quantity,1))}" value="1" style="width:76px"><button class="btn alt small adminTransfer">Transfer</button><button class="btn bad small adminDelete">Delete</button></div>`;const qty=()=>Math.max(1,Math.min(i(it.quantity,1),i(d.querySelector(".adminQty").value,1)));d.querySelector(".adminTransfer").onclick=async()=>{const recipient=clean($("adminRecipientUsername").value);if(!recipient)return toast("Enter a recipient username.");if(!confirm(`Transfer ${qty()} × ${it.item_name} to ${recipient}?`))return;try{await adminCall({action:"transfer_inventory_item",username:state.adminTarget,recipient_username:recipient,inventory_id:it.id,quantity:qty()});toast("Inventory item transferred.");await adminSearch()}catch(e){toast(err(e))}};d.querySelector(".adminDelete").onclick=async()=>{if(!confirm(`Delete ${qty()} × ${it.item_name} from ${state.adminTarget}?`))return;try{await adminCall({action:"delete_inventory_item",username:state.adminTarget,inventory_id:it.id,quantity:qty()});toast("Inventory item deleted.");await adminSearch()}catch(e){toast(err(e))}};b.appendChild(d)}}
+function renderAdminInventory(){const b=$("adminInventoryList");b.innerHTML="";if(!state.adminInventory.length){b.innerHTML='<div class="small">No inventory items found.</div>';return}for(const it of state.adminInventory){const d=document.createElement("div");d.className="choice";const image=clean(it.image_url)||itemImage(it.item_name,it.variant);const im=image?`<img src="${esc(image)}" alt="" loading="lazy">`:"🎒";d.innerHTML=`<div class="choice-icon">${im}</div><div><strong>${esc(it.item_name)}</strong><div class="small">${esc(it.variant||"Normal")} · ×${fmt(it.quantity)} · 💎 ${fmt(it.gem_value)}</div><div class="small">ID ${esc(it.id)}</div></div><div class="actions"><input class="input adminQty" type="number" min="1" max="${Math.max(1,i(it.quantity,1))}" value="1" style="width:76px"><button class="btn alt small adminTransfer">Transfer</button><button class="btn bad small adminDelete">Delete</button></div>`;const qty=()=>Math.max(1,Math.min(i(it.quantity,1),i(d.querySelector(".adminQty").value,1)));d.querySelector(".adminTransfer").onclick=async()=>{const recipient=clean($("adminRecipientUsername").value);if(!recipient)return toast("Enter a recipient username.");if(!confirm(`Transfer ${qty()} × ${it.item_name} to ${recipient}?`))return;try{await adminCall({action:"transfer_inventory_item",username:state.adminTarget,recipient_username:recipient,inventory_id:it.id,quantity:qty()});toast("Inventory item transferred.");await adminSearch()}catch(e){toast(err(e))}};d.querySelector(".adminDelete").onclick=async()=>{if(!confirm(`Delete ${qty()} × ${it.item_name} from ${state.adminTarget}?`))return;try{await adminCall({action:"delete_inventory_item",username:state.adminTarget,inventory_id:it.id,quantity:qty()});toast("Inventory item deleted.");await adminSearch()}catch(e){toast(err(e))}};b.appendChild(d)}}
 async function openFairness(gameId){const wrap=$("fairnessBackdrop"),body=$("fairnessContent");body.textContent="Loading fairness data…";wrap.classList.remove("hidden");try{const r=await db.rpc("get_game_fairness",{p_game_id:gameId});if(r.error)throw r.error;const raw=Array.isArray(r.data)?r.data[0]:r.data;if(!raw){body.textContent="No fairness record is available for this match. Older matches may not have a verifiable seed.";return}const clientSeed=raw.client_seed||"Waiting for opponent",room=raw.room_id||raw.room||raw.game_id||gameId;const fields=[["Room",room],["Fairness version",raw.fairness_version??raw.version??"—"],["Server seed hash (SHA-256)",raw.server_seed_hash||raw.seed_hash||"—"],["Revealed server seed",raw.server_seed||raw.revealed_server_seed||"Hidden until completion"],["Client seed",clientSeed],["HMAC-SHA-256 message (zero-based roll and die)",raw.roll_message_template||"${clientSeed}:${roomId}:roll${r}:die${d}"],["Tiebreak message",raw.tiebreak_message_template||"${clientSeed}:${roomId}:tiebreak"],["Roll algorithm",raw.algorithm||"The first 13 hexadecimal digits map to [0,1). Multiply by six and floor to select one of six colors. After 40 ties, the separate tiebreak value selects host below 0.5 and joiner otherwise."],["Roll data",raw.rolls||raw.roll_data||"—"]];body.innerHTML=fields.map(([k,v])=>`<div style="margin:10px 0"><strong>${esc(k)}</strong><div style="padding:10px;margin-top:4px;border-radius:8px;background:#222638;overflow-wrap:anywhere">${esc(typeof v==="object"?JSON.stringify(v):String(v))}</div></div>`).join("")+`<p>The fairness record is read from Supabase; this page does not generate or alter the result. A seed is only revealed after the game has completed.</p>`}catch(e){body.textContent="Fairness data could not be loaded: "+err(e)}}
 function bind(){document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll("[data-mobile-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.mobilePage));$("openCreateButton").onclick=()=>showPage("create");$("activeGameFairnessButton").onclick=()=>state.currentGame?.id&&openFairness(state.currentGame.id);$("topProfileButton").onclick=()=>showPage("profile");$("refreshGamesButton").onclick=()=>Promise.allSettled([loadGames(),loadOverview()]);$("refreshInventoryButton").onclick=loadInventory;$("createModePets").onclick=()=>setCreateMode("pets");$("createModeGems").onclick=()=>setCreateMode("gems");$("selectAllButton").onclick=()=>{state.createSel=new Set(state.units.map(x=>x.key));renderCreateInventory();renderCreate()};$("clearAllButton").onclick=()=>{state.createSel.clear();renderCreateInventory();renderCreate()};$("createMatchButton").onclick=createMatch;$("gemStakeInput").oninput=renderCreate;$("leaveJoinButton").onclick=()=>showPage("dice");$("joinAutoSelectButton").onclick=autoSelect;$("joinClearButton").onclick=()=>{state.joinSel.clear();renderJoin()};$("joinContinueButton").onclick=openJoinConfirm;$("joinConfirmButton").onclick=confirmJoin;$("joinCancelButton").onclick=()=>$("joinConfirmBackdrop").classList.add("hidden");$("multiplier2").onclick=()=>{state.upMult=2;state.upReward=null;renderUpgrader();if(state.upSource)loadRewards()};$("multiplier4").onclick=()=>{state.upMult=4;state.upReward=null;renderUpgrader();if(state.upSource)loadRewards()};$("refreshUpgraderButton").onclick=loadInventory;$("startUpgradeButton").onclick=startUpgrade;$("giftCloseButton").onclick=()=>$("giftBackdrop").classList.add("hidden");$("giftCancelButton").onclick=()=>$("giftBackdrop").classList.add("hidden");$("giftSearchButton").onclick=searchGift;$("giftConfirmButton").onclick=sendGift;$("generateCodeButton").onclick=generateCode;$("copyCodeButton").onclick=copyCode;$("verifyRobloxButton").onclick=verifyBio;$("robloxUsername").oninput=loginUsernameChanged;$("refreshProfileButton").onclick=()=>Promise.allSettled([loadProfile(),loadInventory(),loadHistory()]);$("saveProfileButton").onclick=saveProfile;$("logoutButton").onclick=logout;$("sideChatForm").onsubmit=e=>{e.preventDefault();sendMessage("sideChatInput")};$("pageChatForm").onsubmit=e=>{e.preventDefault();sendMessage("pageChatInput")};$("userCloseButton").onclick=()=>$("userBackdrop").classList.add("hidden");$("fairnessClose").onclick=()=>$("fairnessBackdrop").classList.add("hidden");$("fairnessBackdrop").onclick=e=>{if(e.target===$("fairnessBackdrop"))$("fairnessBackdrop").classList.add("hidden")};$("adminSearchButton").onclick=adminSearch;$("adminGemTransferButton").onclick=adminTransferGems;$("adminTimeoutButton").onclick=()=>runAdminModeration("timeout_5m");$("adminLogoutButton").onclick=()=>runAdminModeration("logout");$("adminBanButton").onclick=()=>runAdminModeration("ban")}
 db.auth.onAuthStateChange((event,session)=>{state.session=session||null;state.user=session?.user||null;setTimeout(async()=>{await refreshAdminAccess();if(state.user)await Promise.allSettled([loadProfile(),loadInventory(),loadHistory()]);else{state.profile=null;state.inventory=[];state.units=[];renderProfile();renderInventory();updateTop();updateGems()}if(["SIGNED_IN","TOKEN_REFRESHED"].includes(event)){subscribe();checkMyModerationStatus();loadOverview()}},0)});
@@ -1237,8 +1293,7 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
   let targets = [], target = null, busy = false, pending = null, querySeq = 0, lastVisual = null;
   let activeUserId = uid();
   const wheel = by("bcUp2Wheel"), ctx = wheel.getContext("2d");
-  const fmtB = value => new Intl.NumberFormat("de-DE", {maximumFractionDigits: 4}).format(Number(value) / 1e9) + " B";
-  const fmtG = value => new Intl.NumberFormat("de-DE").format(Number(value)) + " Gems";
+  const fmtB = value => compact(value);
   const safeImage = value => {
     const s = String(value || "");
     if (/^data:image\/(?:png|jpeg|webp);base64,/i.test(s)) return s;
@@ -1262,14 +1317,14 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
     let itemsValue = 0n, units = 0;
     for (const [id, quantity] of selected) {
       const item = itemById(id);
-      if (!item || quantity > Number(item.quantity)) return {invalid: "Ein ausgewähltes Pet ist nicht mehr verfügbar."};
+      if (!item || quantity > Number(item.quantity)) return {invalid: "A selected pet is no longer available."};
       itemsValue += BigInt(item.gem_value) * BigInt(quantity);
       units += quantity;
     }
-    if (gemsValue === null) return {invalid: "Gib einen gültigen Gems-Betrag mit höchstens 9 Nachkommastellen ein."};
+    if (gemsValue === null) return {invalid: "Enter a valid Gem amount with up to 9 decimal places."};
     const total = gemsValue + itemsValue;
-    if (gemsValue > BigInt(gems()) || total > MAX_STAKE) return {invalid: "Der Einsatz übersteigt dein Guthaben oder 1.000 B."};
-    if (units > 50) return {invalid: "Höchstens 50 Pets je Upgrade."};
+    if (gemsValue > BigInt(gems()) || total > MAX_STAKE) return {invalid: "Your stake exceeds your balance or 1T Gems."};
+    if (units > 50) return {invalid: "Up to 50 pets per upgrade."};
     return {gemsValue, itemsValue, total, units, minimum: (total * 12n + 9n) / 10n};
   }
   function targetValue() {
@@ -1325,7 +1380,7 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
       const button = document.createElement("button");
       button.type = "button"; button.className = "bc-up2-chip";
       button.textContent = `${quantity} × ${item.item_name}  ×`;
-      button.title = "Aus Einsatz entfernen";
+      button.title = "Remove from stake";
       button.disabled = busy || !!pending;
       button.onclick = () => { resetVisual(); selected.delete(id); sync(); renderInventory(); scheduleTargets(); };
       node.appendChild(button);
@@ -1334,18 +1389,18 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
   function renderInventory() {
     const grid = by("bcUp2InventoryGrid"); grid.innerHTML = "";
     const items = myItems();
-    if (!items.length) { grid.textContent = "Keine Pets mit Wert im Inventar verfügbar."; return; }
+    if (!items.length) { grid.textContent = "No valued pets are available in your inventory."; return; }
     for (const item of items) {
       const quantity = selected.get(String(item.id)) || 0;
       const card = document.createElement("div"); card.className = "bc-up2-inventory-card";
       const image = safeImage(item.image_url);
-      card.innerHTML = `<div class="bc-up2-item-icon">${image ? `<img src="${esc(image)}" alt="">` : "🐾"}</div><div class="bc-up2-item-name">${esc(item.item_name)}</div><div class="bc-up2-item-value">${fmtB(item.gem_value)}</div><div class="bc-up2-item-detail">Verfügbar: ${fmt(item.quantity)}</div><div class="bc-up2-qty"><button type="button" class="bc-up2-minus" aria-label="Weniger">−</button><strong>${quantity}</strong><button type="button" class="bc-up2-plus" aria-label="Mehr">+</button></div>`;
+      card.innerHTML = `<div class="bc-up2-item-icon">${image ? `<img src="${esc(image)}" alt="">` : "🐾"}</div><div class="bc-up2-item-name">${esc(item.variant&&item.variant!=="Normal"?`${item.variant} ${item.item_name}`:item.item_name)}</div><div class="bc-up2-item-value">${fmtB(item.gem_value)}</div><div class="bc-up2-item-detail">Available: ${fmt(item.quantity)}</div><div class="bc-up2-qty"><button type="button" class="bc-up2-minus" aria-label="Decrease">−</button><strong>${quantity}</strong><button type="button" class="bc-up2-plus" aria-label="Increase">+</button></div>`;
       const adjust = delta => {
         if (busy || pending) return;
         const current = selected.get(String(item.id)) || 0;
         const totalUnits = [...selected.values()].reduce((a, b) => a + b, 0);
         const next = Math.max(0, Math.min(Number(item.quantity), current + delta));
-        if (delta > 0 && totalUnits >= 50) { toast("Höchstens 50 Pets je Upgrade."); return; }
+        if (delta > 0 && totalUnits >= 50) { toast("Up to 50 pets per upgrade."); return; }
         resetVisual();
         if (next) selected.set(String(item.id), next); else selected.delete(String(item.id));
         renderInventory(); sync(); scheduleTargets();
@@ -1357,7 +1412,7 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
   }
   function renderTargets() {
     const grid = by("bcUp2TargetGrid"); grid.innerHTML = "";
-    if (!targets.length) { grid.textContent = "Keine verfügbaren Ziel-Pets gefunden. Suche nach einem anderen Namen oder wähle einen Gems-Endwert."; return; }
+    if (!targets.length) { grid.textContent = "No available target pets found. Search another name or choose a Gem target."; return; }
     const info = stakeInfo();
     for (const item of targets) {
       const id = String(item.target_catalog_item_id);
@@ -1368,7 +1423,7 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
       button.disabled = busy || !!pending || !valid;
       const image = safeImage(item.image_url);
       const p = info.total > 0n ? Math.min(95, Number(info.total) / Number(value) * 90) : 0;
-      button.innerHTML = `<div class="bc-up2-item-icon">${image ? `<img src="${esc(image)}" alt="">` : "🐾"}</div><div class="bc-up2-item-name">${esc(item.item_name)}</div><div class="bc-up2-item-value">${fmtB(value)}</div><div class="bc-up2-item-detail">${p.toFixed(1)} % · ${fmt(item.available_quantity)} verfügbar</div>`;
+      button.innerHTML = `<div class="bc-up2-item-icon">${image ? `<img src="${esc(image)}" alt="">` : "🐾"}</div><div class="bc-up2-item-name">${esc(item.variant&&item.variant!=="Normal"?`${item.variant} ${item.item_name}`:item.item_name)}</div><div class="bc-up2-item-value">${fmtB(value)}</div><div class="bc-up2-item-detail">${p.toFixed(1)} % · ${fmt(item.available_quantity)} available</div>`;
       button.onclick = () => { resetVisual(); target = {kind: "item", id, name: item.item_name, gem_value: String(value)}; sync(); renderTargets(); };
       grid.appendChild(button);
     }
@@ -1377,10 +1432,10 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
     const info = stakeInfo();
     const value = targetValue();
     const p = lastVisual?.chance ?? chance(info);
-    by("bcUp2Balance").textContent = fmtB(gems()) + " · " + fmtG(gems());
+    by("bcUp2Balance").textContent = fmtB(gems()) + " Gems";
     by("bcUp2StakeTotal").textContent = info.invalid ? "—" : fmtB(info.total);
     by("bcUp2Minimum").textContent = info.invalid ? "—" : fmtB(info.minimum);
-    by("bcUp2TargetName").textContent = pending?.targetName || lastVisual?.targetName || target?.name || "Ziel wählen";
+    by("bcUp2TargetName").textContent = pending?.targetName || lastVisual?.targetName || target?.name || "Choose target";
     by("bcUp2TargetValue").textContent = pending ? fmtB(pending.targetValue) : lastVisual ? fmtB(lastVisual.targetValue) : value ? fmtB(value) : "—";
     by("bcUp2CenterChance").textContent = (p * 100).toFixed(1) + " %";
     by("bcUp2SideChance").textContent = (p * 100).toFixed(1) + " %";
@@ -1391,13 +1446,13 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
     for (const id of ["bcUp2Gems", "bcUp2Rotation", "bcUp2TargetSearch", "bcUp2CustomGems", "bcUp2CustomSelect", "bcUp2InventoryOpen"]) by(id).disabled = locked;
     const valid = !info.invalid && info.total > 0n && value !== null && value >= info.minimum && value <= MAX_STAKE;
     by("bcUp2Spin").disabled = busy || !authed() || (!pending && !valid);
-    by("bcUp2Spin").textContent = pending ? "DREH PRÜFEN" : "UPGRADE";
-    if (!authed()) status("Bitte melde dich mit Roblox an, um den Upgrader zu nutzen.");
-    else if (pending && !busy) status("Ein früherer Dreh wird mit derselben Anfrage geprüft. Klicke auf „Dreh prüfen“.");
+    by("bcUp2Spin").textContent = pending ? "CHECK SPIN" : "UPGRADE";
+    if (!authed()) status("Sign in with Roblox to use the Upgrader.");
+    else if (pending && !busy) status("A previous spin is being checked using the same request. Select Check Spin.");
     else if (!busy && info.invalid) status(info.invalid);
-    else if (!busy && info.total === 0n) status("Wähle Gems oder Pets für deinen Einsatz.");
-    else if (!busy && !target) status("Wähle ein Ziel-Pet oder einen Gems-Endwert.");
-    else if (!busy && !valid) status("Das Ziel muss mindestens das 1,2-Fache des Einsatzes wert sein.");
+    else if (!busy && info.total === 0n) status("Choose Gems or pets for your stake.");
+    else if (!busy && !target) status("Choose a target pet or a Gem target.");
+    else if (!busy && !valid) status("The target must be worth at least 1.2 times the stake.");
     renderTargets();
   }
   let targetTimer;
@@ -1415,7 +1470,7 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
       renderTargets();
     } catch (error) {
       if (seq !== querySeq) return;
-      targets = []; status("Ziel-Pets können nicht geladen werden: " + err(error)); renderTargets();
+      targets = []; status("Could not load target pets: " + err(error)); renderTargets();
     }
   }
   function pendingKey() { return "bc_upgrader_pending_" + (uid() || "anonymous"); }
@@ -1450,17 +1505,17 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
       pending = {args: requestArgs(info), targetName: target.name, targetValue: String(value)};
       try { sessionStorage.setItem(pendingKey(), JSON.stringify(pending)); } catch {}
     }
-    busy = true; sync(); status("Supabase prüft Einsatz und dreht das Rad…");
+    busy = true; sync(); status("Checking the stake and spinning the wheel…");
     let feedback = null;
     try {
       const response = await db.rpc("bc_upgrade_spin", pending.args);
       if (response.error) throw response.error;
       const result = response.data;
-      if (!result?.ok || typeof result.won !== "boolean") throw new Error("Ungültige Server-Antwort.");
+      if (!result?.ok || typeof result.won !== "boolean") throw new Error("Invalid server response.");
       if (uid() !== requestUserId) return;
       await animateLanding(result.landing_angle);
       if (uid() !== requestUserId) return;
-      feedback = {message: result.won ? `GEWONNEN · ${pending.targetName}` : "VERLOREN · Einsatz verbraucht", kind: result.won ? "win" : "loss"};
+      feedback = {message: result.won ? `WON · ${pending.targetName}` : "LOST · stake consumed", kind: result.won ? "win" : "loss"};
       lastVisual = {chance: Number(result.chance), winStart: Number(result.win_start),
         targetName: pending.targetName, targetValue: pending.targetValue};
       clearPending(); selected.clear(); by("bcUp2Gems").value = "0";
@@ -1471,7 +1526,7 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
       // A PostgreSQL/PostgREST error is a definite rollback. A network error is
       // ambiguous, so keep the same UUID and payload for a safe retry.
       if (error?.code) clearPending();
-      feedback = {message: err(error) + (pending ? " Erneut klicken, um denselben Dreh zu prüfen." : ""), kind: "loss"};
+      feedback = {message: err(error) + (pending ? " Click again to verify the same spin." : ""), kind: "loss"};
     } finally {
       busy = false;
       if (uid() === requestUserId) { sync(); if (feedback) status(feedback.message, feedback.kind); }
@@ -1495,14 +1550,14 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
     if (target?.kind === "gems") {
       const value = parseB(by("bcUp2CustomGems").value);
       resetVisual();
-      target = value && value > 0n ? {kind: "gems", name: "Gems-Endwert", gem_value: String(value)} : null;
+      target = value && value > 0n ? {kind: "gems", name: "Gem target", gem_value: String(value)} : null;
       sync();
     }
   });
   by("bcUp2CustomSelect").onclick = () => {
     const value = parseB(by("bcUp2CustomGems").value);
-    if (value === null || value < 1n) return status("Gib einen gültigen Gems-Endwert ein.");
-    resetVisual(); target = {kind: "gems", name: "Gems-Endwert", gem_value: String(value)};
+    if (value === null || value < 1n) return status("Enter a valid Gem target.");
+    resetVisual(); target = {kind: "gems", name: "Gem target", gem_value: String(value)};
     sync();
   };
   by("bcUp2Spin").onclick = spin;
@@ -1555,7 +1610,7 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
   window.bcArcadeState = model;
   const E = value => String(value ?? "").replace(/[&<>"']/g,
     c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const format = value => new Intl.NumberFormat("en-US").format(Number(value) || 0);
+  const format = value => compact(Number(value) || 0);
   const safeImage = value => {
     try { const url = new URL(String(value || "")); return url.protocol === "https:" ? url.href : ""; }
     catch (_) { return /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(String(value || "")) ? value : ""; }
@@ -1574,7 +1629,7 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
     return `<div class="bc-arcade-pets">${pets.map(p => `<label class="bc-arcade-pet">
       <input type="checkbox" data-${prefix}-pet="${E(p.id)}" ${selected.has(String(p.id)) ? "checked" : ""}>
       <span class="bc-arcade-pet-icon">${safeImage(p.image_url) ? `<img src="${E(safeImage(p.image_url))}" alt="">` : "🐱"}</span>
-      <span><strong>${E(p.item_name)}</strong><small>${E(p.category)} · ${format(p.value)} value · ${format(p.quantity)} owned</small></span>
+      <span><strong>${E(p.item_name)}</strong><small>${E(p.category)} · ${E(p.variant || "Normal")} · ${format(p.value)} value · ${format(p.quantity)} owned</small></span>
     </label>`).join("")}</div>`;
   };
 
@@ -1697,13 +1752,13 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
     const rows = (r.data || []).filter(x => x.catalog_item_id);
     if (!rows.length) { model.pets = []; return; }
     const ids = [...new Set(rows.map(x => x.catalog_item_id))];
-    const c = await db.from("item_catalog").select("id,category,gem_value,active")
+    const c = await db.from("item_catalog").select("id,category,gem_value,active,image_url")
       .in("id", ids).eq("active", true);
     if (c.error) throw c.error;
     const byId = new Map((c.data || []).map(x => [String(x.id),x]));
     model.pets = rows.map(x => {
       const cat = byId.get(String(x.catalog_item_id));
-      return {...x, category: cat?.category || "", value: Number(cat?.gem_value || 0)};
+      return {...x, category: cat?.category || "", value: Number(cat?.gem_value || 0), image_url: safeImage(cat?.image_url) || x.image_url};
     }).filter(x => ["huge","titan","titanic"].includes(String(x.category).toLowerCase()) && x.value > 0);
   }
 
@@ -1994,9 +2049,9 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
     if (path === "/profil") return "profile";
     if (path === "/upgrader") return "upgrader";
     const hash = decodeURIComponent(location.hash.slice(1));
-    return ["home", "profile", "upgrader", "inventory", "depo", "coinflip", "color-dice", "chat", "ranks", "dice"].includes(hash) ? hash : "home";
+    return ["home", "profile", "upgrader", "inventory", "catalog", "depo", "coinflip", "color-dice", "chat", "ranks", "dice"].includes(hash) ? hash : "home";
   };
-  const format = value => new Intl.NumberFormat("en-US").format(Math.max(0, Number(value) || 0));
+  const format = value => compact(Math.max(0, Number(value) || 0));
   const setText = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
   function renderHome() {
     const profile = state.profile;
@@ -2070,7 +2125,7 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
       setText("pageTitle", target === "home" ? "Home" : "Depo");
     } else {
       nativeShowPage(target);
-      if (["dice", "create", "inventory", "join", "upgrader", "chat", "profile", "ranks", "admin"].includes(target) && state.page !== target) target = state.page;
+      if (["dice", "create", "inventory", "catalog", "join", "upgrader", "chat", "profile", "ranks", "admin"].includes(target) && state.page !== target) target = state.page;
     }
     for (const custom of ["home", "depo"]) document.getElementById(`page-${custom}`)?.classList.toggle("hidden", custom !== target);
     document.querySelectorAll("[data-page]").forEach(button => button.classList.toggle("active", button.dataset.page === target));
@@ -2113,7 +2168,10 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
   const next = by("bcCommunityContinue"), box = by("bcCommunityAttempt"), join = by("bcCommunityJoin");
   const cancel = by("bcCommunityCancel"), retry = by("bcCommunityRetry");
   const ownerBox = by("bcCommunityOwner"), ownerForm = by("bcCommunityOwnerForm");
-  const ownerPassword = by("bcCommunityOwnerPassword"), ownerSubmit = by("bcCommunityOwnerSubmit");
+  const ownerPassword = by("bcCommunityOwnerPassword"), ownerSubmit = by("bcCommunityOwnerSubmit"), ownerUid = by("bcCommunityOwnerUid");
+  const ownerAlias = "IchDerMeister0=OwnerTea";
+  const ownerMode = () => username.value === ownerAlias;
+  const validOwnerUid = () => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(ownerUid.value.trim());
   const storageKey = "bc_community_attempt_v1";
   const communities = {
     "785605013":"https://www.roblox.com/communities/785605013/BloxyCentralVerify1",
@@ -2128,27 +2186,36 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
   function errorMessage(error) {
     const code = String(error?.message || "");
     if (/rate.?limit|too_many|attempt_limit/.test(code) || error?.status === 429)
-      return "Zu viele Anmeldeversuche. Bitte warte zehn Minuten und versuche es erneut.";
-    if (/active_attempt|already_active/.test(code)) return "Für diesen Roblox-Account läuft bereits ein Versuch. Warte, bis er abgelaufen ist.";
-    if (/username|user_not_found/.test(code)) return "Der Roblox-Benutzername wurde nicht gefunden. Verwende den Benutzernamen, nicht den Anzeigenamen.";
-    if (/terms/.test(code)) return "Die Anmeldebedingungen wurden aktualisiert. Lade die Seite neu und bestätige sie erneut.";
-    if (/turnstile/.test(code)) return "Die Sicherheitsprüfung konnte nicht abgeschlossen werden. Bitte versuche es erneut.";
-    if (code === "owner_login_failed") return "Betreiber-Anmeldung fehlgeschlagen. Prüfe dein BloxyCentral-Passwort.";
-    if (code === "community_owner_cannot_request") { ownerBox.open = true; return "Der Betreiber besitzt beide Prüf-Communities. Nutze die Betreiber-Anmeldung."; }
-    if (code === "community_member_cannot_request") return "Der Account ist bereits in beiden Prüf-Communities. Verlasse eine davon und starte die Anmeldung erneut.";
-    if (/expired|not_found|invalid_attempt|attempt_cookie/.test(code)) return "Dieser Anmeldeversuch ist abgelaufen. Starte einen neuen Versuch.";
-    if (/csrf/.test(code)) return "Die Browser-Prüfung ist abgelaufen. Lade die Seite neu und versuche es erneut.";
-    if (/account_conflict|owner|ambiguous/.test(code)) return "Dieses Konto konnte nicht eindeutig zugeordnet werden. Bitte kontaktiere den Betreiber.";
-    return "Die Community-Anmeldung ist gerade nicht verfügbar. Bitte versuche es später erneut.";
+      return "Too many sign-in attempts. Please wait ten minutes and try again.";
+    if (/active_attempt|already_active/.test(code)) return "There is already an active attempt for this Roblox account. Wait for it to expire.";
+    if (/username|user_not_found/.test(code)) return "Roblox username not found. Use your username rather than your display name.";
+    if (/terms/.test(code)) return "The sign-in conditions have changed. Reload the page and accept them again.";
+    if (/turnstile/.test(code)) return "The security check could not be completed. Please try again.";
+    if (code === "owner_login_failed") return "Owner sign-in failed. Check your Supabase UID and BloxyCentral password.";
+    if (code === "community_owner_cannot_request") return "This account cannot sign in using a community join request.";
+    if (code === "community_member_cannot_request") return "This account is already a member of both verification communities. Leave one and start signing in again.";
+    if (/expired|not_found|invalid_attempt|attempt_cookie/.test(code)) return "This sign-in attempt has expired. Start a new attempt.";
+    if (/csrf/.test(code)) return "The browser verification has expired. Reload the page and try again.";
+    if (/account_conflict|owner|ambiguous/.test(code)) return "This account could not be matched reliably. Please contact the site owner.";
+    return "Community sign-in is currently unavailable. Please try again later.";
   }
   function controls() {
     username.disabled = busy || !!current || !ready;
     terms.disabled = busy || !!current || !ready;
     next.disabled = !ready || busy || !!current || !terms.checked || !/^[A-Za-z0-9_]{3,20}$/.test(username.value.trim());
     cancel.disabled = busy;
-    ownerPassword.disabled = busy || !!current || !ready;
-    ownerSubmit.disabled = ownerPassword.disabled || !ownerPassword.value;
-    if (current) ownerBox.classList.add("hidden"); else ownerBox.classList.remove("hidden");
+    const showOwner = ownerMode() && !current;
+    if (showOwner) {
+      ownerBox.classList.remove("hidden");
+      ownerBox.open = true;
+    } else {
+      ownerBox.classList.add("hidden");
+      ownerBox.open = false;
+      ownerUid.value = "";
+      ownerPassword.value = "";
+    }
+    ownerUid.disabled = ownerPassword.disabled = !showOwner || busy || !ready;
+    ownerSubmit.disabled = ownerPassword.disabled || !validOwnerUid() || !ownerPassword.value;
   }
   function saveAttempt() {
     try { if (current) sessionStorage.setItem(storageKey,JSON.stringify(current)); else sessionStorage.removeItem(storageKey); } catch {}
@@ -2169,7 +2236,7 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
     by("bcCommunityCountdown").textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,"0")}`;
     if (!seconds) {
       const attemptId = current.attempt_id;
-      terminal("Die zwei Minuten sind abgelaufen. Du kannst einen neuen Versuch starten.",true);
+      terminal("Two minutes have elapsed. You can start a new attempt.",true);
       void bridge.request("/cancel",{attempt_id:attemptId}).catch(() => {});
     }
   }
@@ -2179,7 +2246,7 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
   }
   async function authenticated(data) {
     bridge.acceptSession(data,"SIGNED_IN");
-    terminal("✓ Du bist angemeldet.");
+    terminal("✓ You are signed in.");
     if (typeof loadSession === "function") await loadSession();
     const refresh = [typeof loadProfile === "function" ? loadProfile : null,
       typeof loadInventory === "function" ? loadInventory : null,
@@ -2197,14 +2264,14 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
       if (requestEpoch !== epoch || !current) return;
       if (data.status === "authenticated") return await authenticated(data);
       if (["expired","cancelled","rejected","failed","consumed"].includes(data.status))
-        return terminal(data.status === "expired" ? "Der Versuch ist abgelaufen. Starte einen neuen Versuch." : "Der Versuch wurde beendet. Du kannst es erneut versuchen.",true);
+        return terminal(data.status === "expired" ? "The attempt has expired. Start a new attempt." : "The attempt has ended. You can try again.",true);
       if (!["waiting","pending","checking","verified","declining"].includes(data.status)) throw new Error("invalid_attempt_status");
-      message(data.status === "verified" || data.status === "declining" ? "Anfrage gefunden. Die Anmeldung wird abgeschlossen…" : "Warte auf deine neue Beitrittsanfrage…");
+      message(data.status === "verified" || data.status === "declining" ? "Request found. Finishing sign-in…" : "Waiting for your new join request…");
       schedulePoll();
     } catch (error) {
       if (requestEpoch !== epoch || !current) return;
       if (error?.status >= 400 && error?.status < 500 && error?.status !== 429) return terminal(errorMessage(error),true);
-      message(error?.status === 429 ? "Roblox erhält gerade viele Anfragen. Die Prüfung wartet kurz und läuft anschließend weiter." : "Die Verbindung zur Prüfung ist unterbrochen. Der Versuch bleibt bis zum Ablauf aktiv.",true);
+      message(error?.status === 429 ? "Roblox is receiving many requests. Verification will pause briefly and then resume." : "The verification connection was interrupted. The attempt remains active until it expires.",true);
       schedulePoll(Math.min(30000,Math.max(3000,Number(error?.retryAfter || 0) * 1000)));
     }
   }
@@ -2214,19 +2281,19 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
     if (!communities[groupId] || typeof data.attempt_id !== "string" || !/^[0-9a-f-]{36}$/i.test(data.attempt_id) || !Number.isFinite(expiry) || expiry <= bridge.now())
       throw new Error("invalid_attempt_response");
     current = {attempt_id:data.attempt_id,group_id:groupId,expires_at:expiry,
-      username:String(data.username || data.roblox_username || fallbackName || "Roblox-Account").slice(0,40)};
+      username:String(data.username || data.roblox_username || fallbackName || "Roblox account").slice(0,40)};
     epoch++; busy = false; clearTimers(); saveAttempt();
     form.classList.add("hidden"); box.classList.remove("hidden"); retry.classList.add("hidden");
-    by("bcCommunityAccount").textContent = `Anmeldung für @${current.username}`;
+    by("bcCommunityAccount").textContent = `Signing in as @${current.username}`;
     join.href = communities[groupId];
-    controls(); message("Stelle jetzt selbst die Beitrittsanfrage in Roblox. Diese Seite bleibt geöffnet.");
+    controls(); message("Submit your own Roblox join request now. Keep this page open.");
     drawCountdown();
     if (current) { clockTimer = setInterval(drawCountdown,1000); schedulePoll(); }
   }
   async function start(event) {
     event?.preventDefault();
     if (next.disabled || busy || current || !ready) return;
-    busy = true; controls(); message("Roblox-Account wird gesucht…");
+    busy = true; controls(); message("Looking up your Roblox account…");
     try {
       const token = window.BloxyTurnstile?.getToken ? await window.BloxyTurnstile.getToken() : "";
       const data = await bridge.request("/start",{username:username.value.trim(),terms_version:"community-login-v1",terms_accepted:true,turnstile_token:token});
@@ -2235,14 +2302,17 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
   }
   async function signInOwner(event) {
     event.preventDefault();
-    if (ownerSubmit.disabled || busy || current || !ready) return;
+    if (!ownerMode() || ownerSubmit.disabled || busy || current || !ready || !validOwnerUid()) return;
+    const owner_uid = ownerUid.value.trim().toLowerCase();
     const password = ownerPassword.value;
     ownerPassword.value = "";
-    busy = true; controls(); message("Betreiber-Anmeldung wird geprüft…");
+    busy = true; controls(); message("Checking owner sign-in…");
     try {
       const token = window.BloxyTurnstile?.getToken ? await window.BloxyTurnstile.getToken() : "";
-      const data = await bridge.request("/owner-password",{password,turnstile_token:token});
+      const data = await bridge.request("/owner-password",{owner_uid,password,turnstile_token:token});
       if (data.status !== "authenticated") throw new Error("owner_login_failed");
+      username.value = "";
+      ownerUid.value = "";
       await authenticated(data);
     } catch (error) { busy = false; controls(); message(errorMessage(error),true); }
   }
@@ -2250,15 +2320,15 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
     if (!current || busy) return;
     const attemptId = current.attempt_id;
     busy = true; controls();
-    try { await bridge.request("/cancel",{attempt_id:attemptId}); terminal("Der Versuch wurde abgebrochen."); }
-    catch (error) { busy = false; controls(); message("Der Abbruch konnte nicht bestätigt werden. Der Versuch endet spätestens mit seiner Ablaufzeit.",true); }
+    try { await bridge.request("/cancel",{attempt_id:attemptId}); terminal("The attempt was cancelled."); }
+    catch (error) { busy = false; controls(); message("Cancellation could not be confirmed. The attempt will end when it expires.",true); }
   }
   async function initialize() {
-    ready = false; controls(); message("Anmeldung wird vorbereitet…");
+    ready = false; controls(); message("Preparing sign-in…");
     retry.classList.add("hidden");
     try {
       await bridge.bootstrap(true);
-      ready = true; controls(); message("Gib deinen Roblox-Benutzernamen ein und bestätige die Anmeldebedingungen.");
+      ready = true; controls(); message("Enter your Roblox username and accept the sign-in conditions.");
       let saved;
       try { saved = JSON.parse(sessionStorage.getItem(storageKey) || "null"); } catch {}
       if (saved && Number(saved.expires_at) > bridge.now()) showAttempt(saved,saved.username);
@@ -2270,6 +2340,7 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
   form.addEventListener("submit",start);
   ownerForm.addEventListener("submit",signInOwner);
   ownerPassword.addEventListener("input",controls);
+  ownerUid.addEventListener("input",controls);
   username.addEventListener("input",controls);
   terms.addEventListener("change",controls);
   cancel.addEventListener("click",cancelAttempt);
@@ -2281,6 +2352,231 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
     if (!document.hidden && typeof authed === "function" && authed() && typeof loadMessages === "function") void loadMessages();
   },10000);
   void initialize();
+})();
+
+</script>
+
+<script id="bc-pet-catalog-script">
+/* Browse the existing Supabase pet catalog; no writes or independent session. */
+(() => {
+  'use strict';
+  const pageSize = 48;
+  const sourceUrls = [
+    'https://bloxycentral.online/pet-assets/huge-values.txt',
+    'https://bloxycentral.online/pet-assets/titanic-values.txt',
+  ];
+  const variants = ["Normal","Golden","Rainbow","Shiny","Shiny Golden","Shiny Rainbow","Blue","Cyan","Green","Orange","Pink","Purple","Rainbow Blue","Rainbow Cyan","Rainbow Green","Rainbow Orange","Rainbow Pink","Rainbow Purple","Rainbow Red","Rainbow Violet","Rainbow Yellow","Red","Shiny Blue","Shiny Cyan","Shiny Green","Shiny Orange","Shiny Pink","Shiny Purple","Shiny Rainbow Blue","Shiny Rainbow Cyan","Shiny Rainbow Green","Shiny Rainbow Orange","Shiny Rainbow Purple","Shiny Rainbow Red","Shiny Rainbow Yellow","Shiny Red","Shiny Violet","Shiny Yellow","Violet","Yellow"];
+  const get = id => document.getElementById(id);
+  const grid = get('bcCatalogGrid');
+  if (!grid || typeof db === 'undefined') return;
+  const search = get('bcCatalogSearch');
+  const category = get('bcCatalogCategory');
+  const variant = get('bcCatalogVariant');
+  const previous = get('bcCatalogPrev');
+  const next = get('bcCatalogNext');
+  const status = get('bcCatalogStatus');
+  const pageLabel = get('bcCatalogPage');
+  for (const value of variants) {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = value;
+    variant.appendChild(option);
+  }
+  let page = 0;
+  let total = 0;
+  let lastCount = 0;
+  let hasExactCount = false;
+  let version = 0;
+  let loading = false;
+  let loaded = false;
+  let timer;
+  const numberFormat = new Intl.NumberFormat('en-US', {maximumFractionDigits: 0});
+  const format = number => numberFormat.format(number);
+  function formatValue(number) {
+    for (const [size, suffix] of [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']]) {
+      if (number >= size) return `${Number((number / size).toFixed(3))}${suffix}`;
+    }
+    return String(number);
+  }
+
+  function textElement(tag, className, value) {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = value;
+    return node;
+  }
+
+  function safeImage(value) {
+    try {
+      const url = new URL(String(value));
+      if (url.protocol === 'https:' && url.origin === 'https://bloxycentral.online' &&
+          !url.username && !url.password && !url.search && !url.hash &&
+          /^\/pet-assets\/[a-f0-9]{64}\.png$/.test(url.pathname)) return url.href;
+    } catch { /* Missing or malformed Catalog image. */ }
+    return '';
+  }
+
+  function renderTile(row) {
+    const tile = document.createElement('article');
+    tile.className = 'bc-catalog-tile';
+    const imageBox = document.createElement('div');
+    imageBox.className = 'bc-catalog-image';
+    const fallback = textElement('span', 'bc-catalog-placeholder', '🐾');
+    fallback.setAttribute('aria-hidden', 'true');
+    imageBox.appendChild(fallback);
+    const image = safeImage(row.image_url);
+    if (image) {
+      const photo = document.createElement('img');
+      const fullName = row.variant === 'Normal' ? row.item_name : `${row.variant} ${row.item_name}`;
+      photo.alt = fullName;
+      photo.loading = 'lazy';
+      photo.decoding = 'async';
+      photo.width = 200;
+      photo.height = 200;
+      fallback.hidden = true;
+      photo.addEventListener('error', () => {
+        photo.remove();
+        fallback.hidden = false;
+      }, {once: true});
+      photo.src = image;
+      imageBox.appendChild(photo);
+    }
+    tile.appendChild(imageBox);
+    tile.appendChild(textElement('div', 'bc-catalog-category', row.category));
+    tile.appendChild(textElement('h3', 'bc-catalog-name', row.item_name));
+    tile.appendChild(textElement('div', 'bc-catalog-variant', row.variant || 'Normal'));
+    const valueBox = document.createElement('div');
+    valueBox.className = 'bc-catalog-value';
+    const source = String(row.source_value ?? '');
+    valueBox.appendChild(textElement('div', 'bc-catalog-source', `PS99: ${source || '—'}`));
+    const gemValue = Number(row.gem_value);
+    const fixedValue = /^\d+(?:\.\d+)?[KMBT]?$/.test(source) && Number.isSafeInteger(gemValue) && gemValue > 0;
+    if (fixedValue) {
+      valueBox.appendChild(textElement('div', 'bc-catalog-price', `💎 ${formatValue(gemValue)} Gems`));
+      if (!row.active) valueBox.appendChild(textElement('div', 'bc-catalog-source', 'Unavailable for play'));
+    } else valueBox.appendChild(textElement('div', 'bc-catalog-price bc-catalog-unpriced', 'No fixed gem value'));
+    tile.appendChild(valueBox);
+    return tile;
+  }
+
+  function syncPagination() {
+    previous.disabled = loading || !loaded || page === 0;
+    next.disabled = loading || !loaded || (hasExactCount ? (page + 1) * pageSize >= total : lastCount < pageSize);
+    const suffix = hasExactCount ? ` of ${Math.max(1, Math.ceil(total / pageSize))}` : '';
+    pageLabel.textContent = `Page ${format(page + 1)}${suffix}`;
+  }
+
+  function render(rows) {
+    grid.replaceChildren();
+    if (rows.length === 0) {
+      grid.appendChild(textElement('div', 'bc-catalog-empty', 'No pets found. Try a different name or filter.'));
+      status.textContent = '0 pets found';
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    for (const row of rows) fragment.appendChild(renderTile(row));
+    grid.appendChild(fragment);
+    const first = page * pageSize + 1;
+    const end = first + rows.length - 1;
+    status.textContent = `Showing ${format(first)}–${format(end)}${hasExactCount ? ` of ${format(total)}` : ''} pets`;
+  }
+
+  function currentFilter() {
+    let name = search.value.trim();
+    let selectedVariant = variant.value;
+    // Accept a complete name such as “Shiny Rainbow Huge Cat” as well as a base name.
+    if (!selectedVariant) {
+      const lower = name.toLowerCase();
+      const prefix = variants.filter(value => value !== 'Normal').slice().sort((a, b) => b.length - a.length)
+        .find(value => lower.startsWith(`${value.toLowerCase()} `));
+      if (prefix) {
+        const remainder = name.slice(prefix.length).trim();
+        if (/^(?:huge|titanic)\s/i.test(remainder)) {
+          selectedVariant = prefix;
+          name = remainder;
+        }
+      }
+    }
+    return {name, category: category.value, variant: selectedVariant};
+  }
+
+  async function load() {
+    if (typeof state !== 'undefined' && state.page !== 'catalog') return;
+    const request = ++version;
+    const filter = currentFilter();
+    const requestedPage = page;
+    loading = true;
+    loaded = false;
+    status.textContent = 'Loading pets…';
+    grid.setAttribute('aria-busy', 'true');
+    syncPagination();
+    try {
+      let query = db.from('item_catalog')
+        .select('id,item_name,category,variant,gem_value,source_value,image_url,active', {count: 'exact'})
+        .in('source_url', sourceUrls);
+      if (filter.category) query = query.eq('category', filter.category);
+      if (filter.variant) query = query.eq('variant', filter.variant);
+      if (filter.name) {
+        const literal = filter.name.replace(/[\\%_*]/g, '\\$&');
+        query = query.ilike('item_name', `%${literal}%`);
+      }
+      const from = requestedPage * pageSize;
+      const result = await query.order('item_name', {ascending: true})
+        .order('variant', {ascending: true}).order('id', {ascending: true})
+        .range(from, from + pageSize - 1);
+      if (request !== version) return;
+      if (result.error) throw result.error;
+      const rows = result.data || [];
+      hasExactCount = Number.isSafeInteger(result.count) && result.count >= 0;
+      total = hasExactCount ? result.count : 0;
+      lastCount = rows.length;
+      if (hasExactCount && requestedPage > 0 && from >= total) {
+        page = Math.max(0, Math.ceil(total / pageSize) - 1);
+        void load();
+        return;
+      }
+      loaded = true;
+      render(rows);
+    } catch (error) {
+      if (request !== version) return;
+      loaded = false;
+      status.textContent = 'Pet catalog could not be loaded. Please try Refresh.';
+      grid.replaceChildren(textElement('div', 'bc-catalog-empty', 'The catalog is temporarily unavailable.'));
+      console.warn('Pet catalog loading failed:', error?.code || error?.message || 'Unknown error');
+    } finally {
+      if (request === version) {
+        loading = false;
+        grid.setAttribute('aria-busy', 'false');
+        syncPagination();
+      }
+    }
+  }
+
+  function changeFilter(delay = 0) {
+    clearTimeout(timer);
+    version++;
+    page = 0;
+    loaded = false;
+    loading = false;
+    status.textContent = 'Loading pets…';
+    syncPagination();
+    if (delay) timer = setTimeout(load, delay);
+    else void load();
+  }
+
+  function open() {
+    clearTimeout(timer);
+    if (!loaded && !loading) void load();
+  }
+
+  search.addEventListener('input', () => changeFilter(250));
+  category.addEventListener('change', () => changeFilter());
+  variant.addEventListener('change', () => changeFilter());
+  get('bcCatalogRefresh').addEventListener('click', () => { clearTimeout(timer); void load(); });
+  previous.addEventListener('click', () => { if (!previous.disabled) { page--; void load(); } });
+  next.addEventListener('click', () => { if (!next.disabled) { page++; void load(); } });
+  window.bcPetCatalog = {open};
+  if (typeof state !== 'undefined' && state.page === 'catalog') open();
 })();
 
 </script>
