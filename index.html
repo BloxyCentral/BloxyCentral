@@ -358,6 +358,22 @@ main{max-width:none;min-width:0;margin:0;padding:94px 28px 40px;position:relativ
 .bc-inventory-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 /* BC Home / Join Bots end */
 </style>
+<style id="bc-community-style">
+/* Existing login markup remains in the document. Hide it only in enabled mode. */
+#profileLoginCard.bc-community-login-enabled > .login-intro,
+#profileLoginCard.bc-community-login-enabled > .login-steps,
+#profileLoginCard.bc-community-login-enabled > label[for="robloxUsername"],
+#profileLoginCard.bc-community-login-enabled > #robloxUsername,
+#profileLoginCard.bc-community-login-enabled > #ownerUidWrap,
+#profileLoginCard.bc-community-login-enabled > #generateCodeButton,
+#profileLoginCard.bc-community-login-enabled > #codeWrap,
+#profileLoginCard.bc-community-login-enabled > #loginHelp,
+#profileLoginCard.bc-community-login-enabled > #verifyRobloxButton,
+#profileLoginCard.bc-community-login-enabled > #loginStatus{display:none!important}
+.bc-community-login>h2{margin:0 0 12px}.bc-community-login p{font-size:13px;line-height:1.55;color:#bbc6d9}.bc-community-login form{display:grid;gap:12px}.bc-community-login label{font-size:13px}.bc-community-conditions{padding:10px 12px;border:1px solid #3a4160;border-radius:10px;font-size:12px;color:#c6cce2}.bc-community-conditions summary{cursor:pointer}.bc-community-terms{display:flex;align-items:flex-start;gap:9px;line-height:1.5}.bc-community-terms input{margin-top:4px;flex-shrink:0}.bc-community-warning{padding:13px;margin:15px 0;border:1px solid #a87c45;border-radius:10px;background:#a86f1d20;color:#ffe0a6;font-size:13px;line-height:1.55}.bc-community-join{display:inline-flex;text-decoration:none;align-items:center;margin:3px 0}.bc-community-countdown{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:#171e31;border-radius:10px}.bc-community-countdown strong{font-variant-numeric:tabular-nums;font-size:21px;color:#fff}#bcCommunityStatus{min-height:20px;margin-top:15px}#bcCommunityStatus[data-error="true"]{color:#ffb1ba}.bc-community-login button:focus-visible,.bc-community-login a:focus-visible{outline:2px solid #c09aff;outline-offset:3px}
+.bc-community-owner{margin-top:16px}
+
+</style>
 </head>
 <body>
 <div class="app">
@@ -486,6 +502,39 @@ main{max-width:none;min-width:0;margin:0;padding:94px 28px 40px;position:relativ
 
 <section id="page-profile" class="hidden">
 <div id="profileLoginCard" class="card login-card">
+<!-- Additive Community login; activated only after the same-origin BFF is configured. -->
+<div id="bcCommunityLogin" class="hidden bc-community-login">
+  <h2>Mit Roblox anmelden</h2>
+  <p>Gib deinen Roblox-Benutzernamen ein. Anschließend stellst du selbst eine Beitrittsanfrage an unsere geschlossene Prüf-Community.</p>
+  <form id="bcCommunityForm">
+    <label for="bcCommunityUsername">Roblox-Benutzername</label>
+    <input id="bcCommunityUsername" class="input" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="Benutzername, nicht Anzeigename" required>
+    <details class="bc-community-conditions"><summary>Bedingungen für diese Anmeldung</summary><p>Ich starte die Anmeldung selbst und nutze den angegebenen Roblox-Account selbst. Meine Community-Anfrage wird zur Prüfung gelesen und anschließend abgelehnt. Der Versuch läuft nach zwei Minuten ab. Dieses Verfahren bietet einen schwächeren Kontonachweis, weil Roblox die Anfrage keinem Website-Browser zuordnet.</p></details>
+    <label class="bc-community-terms"><input id="bcCommunityTerms" type="checkbox" required><span>Ich akzeptiere die Bedingungen für diese Anmeldung.</span></label>
+    <button id="bcCommunityContinue" class="btn" type="submit" disabled>Weiter</button>
+  </form>
+  <details id="bcCommunityOwner" class="bc-community-conditions bc-community-owner">
+    <summary>Anmeldung für den Betreiber</summary>
+    <p>IchDerMeister0 besitzt beide Prüf-Communities. Melde dich hier mit dem Passwort deines bestehenden BloxyCentral-Kontos an. Verwende dafür kein Roblox-Passwort.</p>
+    <form id="bcCommunityOwnerForm">
+      <label for="bcCommunityOwnerPassword">BloxyCentral-Passwort</label>
+      <input id="bcCommunityOwnerPassword" type="password" class="input" autocomplete="current-password" maxlength="1024" required>
+      <button id="bcCommunityOwnerSubmit" type="submit" class="btn alt" disabled>Betreiber anmelden</button>
+    </form>
+    <p class="small">Wenn du das Passwort nicht kennst, setze es im Supabase-Projekt für dein bestehendes Betreiberkonto zurück.</p>
+  </details>
+  <div id="bcCommunityAttempt" class="hidden">
+    <p id="bcCommunityAccount"></p>
+    <div class="bc-community-warning">Tritt nur bei, wenn du dich gerade selbst bei BloxyCentral einloggst. Wenn dir jemand anderes den Link geschickt hat, tritt NICHT bei.</div>
+    <a id="bcCommunityJoin" class="btn bc-community-join" target="_blank" rel="noopener noreferrer">Join Verify Community on Roblox ↗</a>
+    <p class="bc-community-countdown">Verbleibend: <strong id="bcCommunityCountdown">2:00</strong></p>
+    <p class="small">Stelle in Roblox eine Beitrittsanfrage. Diese Seite prüft die Anfrage automatisch. Die Anfrage wird nach der Prüfung abgelehnt; du wirst kein Mitglied.</p>
+    <button id="bcCommunityCancel" class="btn alt" type="button">Versuch abbrechen</button>
+  </div>
+  <p id="bcCommunityStatus" role="status" aria-live="polite"></p>
+  <button id="bcCommunityRetry" class="btn alt hidden" type="button">Erneut versuchen</button>
+</div>
+
   <div class="login-intro"><div class="login-mark" aria-hidden="true"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div><div><h2>Sign in with Roblox</h2><p>Connect your existing account to BloxyCentral.</p></div></div>
   <div class="login-steps" aria-label="Sign-in steps"><div class="login-step"><b>1</b> Your account</div><div class="login-step"><b>2</b> Save bio code</div><div class="login-step"><b>3</b> Verify &amp; sign in</div></div>
   <label for="robloxUsername">Roblox username</label>
@@ -576,6 +625,192 @@ main{max-width:none;min-width:0;margin:0;padding:94px 28px 40px;position:relativ
 <div id="toast" class="toast hidden"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="bc-community-config">window.BCCommunityLoginConfig=Object.freeze({enabled:false});</script>
+<script src="/api/community/config.js"></script>
+<script id="bc-community-adapter">
+/* Install after the Supabase SDK, before the existing main script creates db. */
+(() => {
+  "use strict";
+  const config = window.BCCommunityLoginConfig || {};
+  if (!config.enabled) { window.BCCommunityLogin = Object.freeze({enabled:false}); return; }
+  if (window.BCCommunityLogin?.enabled) return;
+  if (!window.supabase?.createClient) throw new Error("Community login requires the Supabase SDK.");
+  const base = "/api/community";
+  const nativeFetch = window.fetch.bind(window);
+  const originalCreateClient = window.supabase.createClient.bind(window.supabase);
+  const listeners = new Set();
+  const channels = new Set();
+  let projectOrigin = "", csrf = "", bootstrapPromise = null, cached = null;
+  let sessionPromise = null, sessionCheckedAt = 0, serverOffsetMs = 0;
+  const secretKeys = new Set(["access_token","refresh_token","id_token","provider_token","provider_refresh_token"]);
+  function containsCredentials(value, depth = 0) {
+    if (!value || typeof value !== "object" || depth > 7) return false;
+    return Object.entries(value).some(([key, child]) => secretKeys.has(key) || containsCredentials(child, depth + 1));
+  }
+  function safeSession(data) {
+    const raw = data?.session?.user || data?.user;
+    if (!raw) return null;
+    if (typeof raw.id !== "string" || !/^[0-9a-f-]{36}$/i.test(raw.id)) throw new Error("invalid_session_metadata");
+    const meta = raw.user_metadata || {};
+    const user = {id:raw.id,user_metadata:{}};
+    for (const key of ["roblox_user_id","roblox_username","username","avatar_url"]) {
+      if (typeof meta[key] === "string") user.user_metadata[key] = meta[key];
+    }
+    if (typeof raw.email === "string") user.email = raw.email;
+    const expiry = Number(data.expires_at || data.session?.expires_at);
+    return {user, ...(Number.isFinite(expiry) ? {expires_at:expiry} : {})};
+  }
+  function notify(event, session) {
+    for (const listener of listeners) {
+      try { listener(event, session); } catch (error) { console.error("[BC Community] Auth callback failed", error); }
+    }
+  }
+  function acceptSession(data, event) {
+    if (containsCredentials(data)) throw new Error("unexpected_browser_credentials");
+    const priorId = cached?.user?.id;
+    const next = safeSession(data);
+    cached = next; sessionCheckedAt = Date.now();
+    if (event) notify(event, next);
+    else if (priorId !== next?.user?.id) notify(next ? "SIGNED_IN" : "SIGNED_OUT", next);
+    return next;
+  }
+  async function jsonFetch(path, options = {}) {
+    const headers = new Headers(options.headers || {});
+    const method = String(options.method || "GET").toUpperCase();
+    if (method !== "GET") {
+      headers.set("Content-Type", "application/json");
+      if (csrf) headers.set("x-bc-csrf", csrf);
+    }
+    const response = await nativeFetch(base + path, {
+      ...options, method, headers, credentials:"same-origin", cache:"no-store",
+      signal:options.signal || AbortSignal.timeout(15000),
+    });
+    const date = response.headers.get("Date");
+    if (date && Number.isFinite(Date.parse(date))) serverOffsetMs = Date.parse(date) - Date.now();
+    const data = await response.json().catch(() => ({}));
+    if (containsCredentials(data)) throw new Error("unexpected_browser_credentials");
+    if (!response.ok || (data.error && !data.status)) {
+      const error = new Error(String(data.error || `HTTP ${response.status}`));
+      error.status = response.status;
+      error.retryAfter = Number(response.headers.get("Retry-After") || data.retry_after_seconds || 0);
+      throw error;
+    }
+    return data;
+  }
+  async function bootstrap(force = false) {
+    if (force) bootstrapPromise = null;
+    if (!bootstrapPromise) bootstrapPromise = jsonFetch("/bootstrap").then(data => {
+      if (data.available !== true || typeof data.csrf_token !== "string" || data.terms_version !== "community-login-v1")
+        throw new Error("community_backend_unavailable");
+      csrf = data.csrf_token;
+      return data;
+    }).catch(error => { bootstrapPromise = null; throw error; });
+    return bootstrapPromise;
+  }
+  async function request(path, body) {
+    await bootstrap();
+    return jsonFetch(path, {method:"POST",body:JSON.stringify(body || {})});
+  }
+  async function getSession(force = false) {
+    if (!force && sessionCheckedAt && Date.now() - sessionCheckedAt < 2000) return cached;
+    if (sessionPromise) return sessionPromise;
+    sessionPromise = (async () => {
+      await bootstrap();
+      const data = await jsonFetch("/session");
+      return acceptSession(data);
+    })().finally(() => { sessionPromise = null; });
+    return sessionPromise;
+  }
+  async function signOut() {
+    await request("/logout", {});
+    acceptSession({session:null,user:null}, "SIGNED_OUT");
+    return {error:null};
+  }
+  async function proxyFetch(input, init) {
+    const source = input instanceof Request ? input : null;
+    const url = new URL(source ? source.url : String(input), location.href);
+    if (!projectOrigin || url.origin !== projectOrigin) return nativeFetch(input, init);
+    const allowed = /^\/(?:rest\/v1(?:\/|$)|functions\/v1\/)/.test(url.pathname);
+    const legacyLogin = /^\/functions\/v1\/(?:roblox-code-v2|roblox-login-v2|roblox-login|roblox-bio-login|roblox-verify|verify-roblox-bio)(?:\/|$)/.test(url.pathname);
+    if (!allowed || legacyLogin) return new Response(JSON.stringify({error:"browser_auth_endpoint_disabled"}), {status:403,headers:{"Content-Type":"application/json"}});
+    await bootstrap();
+    const method = String(init?.method || source?.method || "GET").toUpperCase();
+    const headers = new Headers(source?.headers || {});
+    new Headers(init?.headers || {}).forEach((value,key) => headers.set(key,value));
+    for (const key of ["authorization","apikey","cookie","x-bc-bff-secret"]) headers.delete(key);
+    if (!["GET","HEAD"].includes(method)) headers.set("x-bc-csrf",csrf);
+    const target = location.origin + "/api/supabase" + url.pathname + url.search;
+    let body = init?.body;
+    if (body === undefined && source && !["GET","HEAD"].includes(method)) body = await source.clone().arrayBuffer();
+    const options = {...init,method,headers,credentials:"same-origin",body};
+    if (["GET","HEAD"].includes(method)) delete options.body;
+    return nativeFetch(target,options);
+  }
+  window.fetch = proxyFetch;
+  function pollingChannel() {
+    let timer = null;
+    const callbacks = [];
+    const channel = {
+      on(type, filter, callback) { if (typeof callback === "function") callbacks.push(callback); return channel; },
+      subscribe(callback) {
+        if (typeof callback === "function") queueMicrotask(() => callback("SUBSCRIBED"));
+        if (!timer) timer = setInterval(() => {
+          if (document.hidden || !cached) return;
+          for (const fn of callbacks) { try { fn({eventType:"POLL"}); } catch {} }
+        },10000);
+        return channel;
+      },
+      async unsubscribe() { if (timer) clearInterval(timer); timer = null; channels.delete(channel); return "ok"; },
+    };
+    channels.add(channel);
+    return channel;
+  }
+  window.supabase.createClient = function(url, key, options = {}) {
+    const origin = new URL(url).origin;
+    if (projectOrigin && projectOrigin !== origin) throw new Error("Only one Supabase project is supported by this BFF.");
+    projectOrigin = origin;
+    const client = originalCreateClient(url,key,{
+      ...options,
+      auth:{...options.auth,persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
+      global:{...options.global,fetch:proxyFetch},
+    });
+    const disabledAuth = async () => ({data:{session:null,user:null},error:new Error("Browser token authentication is disabled. Use the Community sign-in form.")});
+    client.auth.getSession = async () => {
+      try { return {data:{session:await getSession()},error:null}; }
+      catch (error) { return {data:{session:null},error}; }
+    };
+    client.auth.getUser = async () => {
+      try { return {data:{user:(await getSession())?.user || null},error:null}; }
+      catch (error) { return {data:{user:null},error}; }
+    };
+    client.auth.onAuthStateChange = callback => {
+      listeners.add(callback);
+      getSession().then(session => { if (listeners.has(callback)) callback("INITIAL_SESSION",session); }).catch(() => {});
+      return {data:{subscription:{unsubscribe:() => listeners.delete(callback)}}};
+    };
+    client.auth.signOut = signOut;
+    for (const method of ["setSession","signInWithPassword","signInWithOtp","signInWithOAuth","signInAnonymously","signUp","verifyOtp","updateUser","exchangeCodeForSession","resetPasswordForEmail"]) client.auth[method] = disabledAuth;
+    client.auth.refreshSession = async () => {
+      try { return {data:{session:await getSession(true)},error:null}; }
+      catch (error) { return {data:{session:null},error}; }
+    };
+    // Supabase's browser WebSocket would need a JWT. Use the existing page
+    // refreshes plus these polling callbacks until a server WebSocket proxy exists.
+    client.channel = pollingChannel;
+    client.removeChannel = channel => channel?.unsubscribe() || Promise.resolve("ok");
+    client.removeAllChannels = () => Promise.all([...channels].map(channel => channel.unsubscribe()));
+    client.getChannels = () => [...channels];
+    return client;
+  };
+  window.BCCommunityLogin = Object.freeze({
+    enabled:true,bootstrap,request,getSession,acceptSession,signOut,
+    now:() => Date.now() + serverOffsetMs,
+    session:() => cached,
+    transport:"same-origin-cookie-bff", liveUpdates:"polling",
+  });
+})();
+
+</script>
 <script>
 "use strict";
 const CONFIG={url:"https://dtafhtluycvvisuehphd.supabase.co",key:"sb_publishable_l2SONE96HDFKPj9Dd02RgA_e7LIB_j0",owner:"IchDerMeister0",rollMinMs:2000,rollMaxMs:4000,maxUnits:800};
@@ -1860,6 +2095,192 @@ window.BloxyTurnstile.ready.then(boot).catch(function(){document.documentElement
   });
   window.addEventListener("bc-arcade-updated", () => { if (state.page === "home") renderHome(); });
   setInterval(() => { if (state.page === "home") renderHome(); }, 3000);
+})();
+
+</script>
+<script id="bc-community-ui">
+/* Append after the existing main/UI scripts. Browser receives metadata only. */
+(() => {
+  "use strict";
+  const bridge = window.BCCommunityLogin;
+  const root = document.getElementById("bcCommunityLogin");
+  const card = document.getElementById("profileLoginCard");
+  if (!bridge?.enabled || !root || !card) return;
+  card.classList.add("bc-community-login-enabled");
+  root.classList.remove("hidden");
+  const by = id => document.getElementById(id);
+  const form = by("bcCommunityForm"), username = by("bcCommunityUsername"), terms = by("bcCommunityTerms");
+  const next = by("bcCommunityContinue"), box = by("bcCommunityAttempt"), join = by("bcCommunityJoin");
+  const cancel = by("bcCommunityCancel"), retry = by("bcCommunityRetry");
+  const ownerBox = by("bcCommunityOwner"), ownerForm = by("bcCommunityOwnerForm");
+  const ownerPassword = by("bcCommunityOwnerPassword"), ownerSubmit = by("bcCommunityOwnerSubmit");
+  const storageKey = "bc_community_attempt_v1";
+  const communities = {
+    "785605013":"https://www.roblox.com/communities/785605013/BloxyCentralVerify1",
+    "305629228":"https://www.roblox.com/communities/305629228/BloxyCentralVerify2",
+  };
+  let ready = false, busy = false, current = null, pollTimer = null, clockTimer = null, epoch = 0;
+  function message(text, error = false) {
+    const node = by("bcCommunityStatus");
+    node.textContent = text;
+    node.dataset.error = error ? "true" : "false";
+  }
+  function errorMessage(error) {
+    const code = String(error?.message || "");
+    if (/rate.?limit|too_many|attempt_limit/.test(code) || error?.status === 429)
+      return "Zu viele Anmeldeversuche. Bitte warte zehn Minuten und versuche es erneut.";
+    if (/active_attempt|already_active/.test(code)) return "Für diesen Roblox-Account läuft bereits ein Versuch. Warte, bis er abgelaufen ist.";
+    if (/username|user_not_found/.test(code)) return "Der Roblox-Benutzername wurde nicht gefunden. Verwende den Benutzernamen, nicht den Anzeigenamen.";
+    if (/terms/.test(code)) return "Die Anmeldebedingungen wurden aktualisiert. Lade die Seite neu und bestätige sie erneut.";
+    if (/turnstile/.test(code)) return "Die Sicherheitsprüfung konnte nicht abgeschlossen werden. Bitte versuche es erneut.";
+    if (code === "owner_login_failed") return "Betreiber-Anmeldung fehlgeschlagen. Prüfe dein BloxyCentral-Passwort.";
+    if (code === "community_owner_cannot_request") { ownerBox.open = true; return "Der Betreiber besitzt beide Prüf-Communities. Nutze die Betreiber-Anmeldung."; }
+    if (code === "community_member_cannot_request") return "Der Account ist bereits in beiden Prüf-Communities. Verlasse eine davon und starte die Anmeldung erneut.";
+    if (/expired|not_found|invalid_attempt|attempt_cookie/.test(code)) return "Dieser Anmeldeversuch ist abgelaufen. Starte einen neuen Versuch.";
+    if (/csrf/.test(code)) return "Die Browser-Prüfung ist abgelaufen. Lade die Seite neu und versuche es erneut.";
+    if (/account_conflict|owner|ambiguous/.test(code)) return "Dieses Konto konnte nicht eindeutig zugeordnet werden. Bitte kontaktiere den Betreiber.";
+    return "Die Community-Anmeldung ist gerade nicht verfügbar. Bitte versuche es später erneut.";
+  }
+  function controls() {
+    username.disabled = busy || !!current || !ready;
+    terms.disabled = busy || !!current || !ready;
+    next.disabled = !ready || busy || !!current || !terms.checked || !/^[A-Za-z0-9_]{3,20}$/.test(username.value.trim());
+    cancel.disabled = busy;
+    ownerPassword.disabled = busy || !!current || !ready;
+    ownerSubmit.disabled = ownerPassword.disabled || !ownerPassword.value;
+    if (current) ownerBox.classList.add("hidden"); else ownerBox.classList.remove("hidden");
+  }
+  function saveAttempt() {
+    try { if (current) sessionStorage.setItem(storageKey,JSON.stringify(current)); else sessionStorage.removeItem(storageKey); } catch {}
+  }
+  function clearTimers() {
+    if (pollTimer) clearTimeout(pollTimer);
+    if (clockTimer) clearInterval(clockTimer);
+    pollTimer = null; clockTimer = null;
+  }
+  function terminal(text, error = false) {
+    epoch++; clearTimers(); current = null; busy = false; saveAttempt();
+    box.classList.add("hidden"); form.classList.remove("hidden");
+    join.removeAttribute("href"); retry.classList.add("hidden"); controls(); message(text,error);
+  }
+  function drawCountdown() {
+    if (!current) return;
+    const seconds = Math.max(0,Math.ceil((current.expires_at - bridge.now()) / 1000));
+    by("bcCommunityCountdown").textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,"0")}`;
+    if (!seconds) {
+      const attemptId = current.attempt_id;
+      terminal("Die zwei Minuten sind abgelaufen. Du kannst einen neuen Versuch starten.",true);
+      void bridge.request("/cancel",{attempt_id:attemptId}).catch(() => {});
+    }
+  }
+  function schedulePoll(delay = 3000) {
+    if (pollTimer) clearTimeout(pollTimer);
+    if (current) pollTimer = setTimeout(poll,Math.max(3000,delay));
+  }
+  async function authenticated(data) {
+    bridge.acceptSession(data,"SIGNED_IN");
+    terminal("✓ Du bist angemeldet.");
+    if (typeof loadSession === "function") await loadSession();
+    const refresh = [typeof loadProfile === "function" ? loadProfile : null,
+      typeof loadInventory === "function" ? loadInventory : null,
+      typeof loadGames === "function" ? loadGames : null];
+    await Promise.allSettled(refresh.filter(Boolean).map(fn => fn()));
+    if (typeof showPage === "function") showPage("profile");
+  }
+  async function poll() {
+    pollTimer = null;
+    if (!current) return;
+    const attempt = current, requestEpoch = epoch;
+    if (attempt.expires_at <= bridge.now()) return drawCountdown();
+    try {
+      const data = await bridge.request("/status",{attempt_id:attempt.attempt_id});
+      if (requestEpoch !== epoch || !current) return;
+      if (data.status === "authenticated") return await authenticated(data);
+      if (["expired","cancelled","rejected","failed","consumed"].includes(data.status))
+        return terminal(data.status === "expired" ? "Der Versuch ist abgelaufen. Starte einen neuen Versuch." : "Der Versuch wurde beendet. Du kannst es erneut versuchen.",true);
+      if (!["waiting","pending","checking","verified","declining"].includes(data.status)) throw new Error("invalid_attempt_status");
+      message(data.status === "verified" || data.status === "declining" ? "Anfrage gefunden. Die Anmeldung wird abgeschlossen…" : "Warte auf deine neue Beitrittsanfrage…");
+      schedulePoll();
+    } catch (error) {
+      if (requestEpoch !== epoch || !current) return;
+      if (error?.status >= 400 && error?.status < 500 && error?.status !== 429) return terminal(errorMessage(error),true);
+      message(error?.status === 429 ? "Roblox erhält gerade viele Anfragen. Die Prüfung wartet kurz und läuft anschließend weiter." : "Die Verbindung zur Prüfung ist unterbrochen. Der Versuch bleibt bis zum Ablauf aktiv.",true);
+      schedulePoll(Math.min(30000,Math.max(3000,Number(error?.retryAfter || 0) * 1000)));
+    }
+  }
+  function showAttempt(data, fallbackName) {
+    const groupId = String(data.group_id || "");
+    const expiry = typeof data.expires_at === "number" ? (data.expires_at < 1e12 ? data.expires_at * 1000 : data.expires_at) : Date.parse(data.expires_at);
+    if (!communities[groupId] || typeof data.attempt_id !== "string" || !/^[0-9a-f-]{36}$/i.test(data.attempt_id) || !Number.isFinite(expiry) || expiry <= bridge.now())
+      throw new Error("invalid_attempt_response");
+    current = {attempt_id:data.attempt_id,group_id:groupId,expires_at:expiry,
+      username:String(data.username || data.roblox_username || fallbackName || "Roblox-Account").slice(0,40)};
+    epoch++; busy = false; clearTimers(); saveAttempt();
+    form.classList.add("hidden"); box.classList.remove("hidden"); retry.classList.add("hidden");
+    by("bcCommunityAccount").textContent = `Anmeldung für @${current.username}`;
+    join.href = communities[groupId];
+    controls(); message("Stelle jetzt selbst die Beitrittsanfrage in Roblox. Diese Seite bleibt geöffnet.");
+    drawCountdown();
+    if (current) { clockTimer = setInterval(drawCountdown,1000); schedulePoll(); }
+  }
+  async function start(event) {
+    event?.preventDefault();
+    if (next.disabled || busy || current || !ready) return;
+    busy = true; controls(); message("Roblox-Account wird gesucht…");
+    try {
+      const token = window.BloxyTurnstile?.getToken ? await window.BloxyTurnstile.getToken() : "";
+      const data = await bridge.request("/start",{username:username.value.trim(),terms_version:"community-login-v1",terms_accepted:true,turnstile_token:token});
+      showAttempt(data,username.value.trim());
+    } catch (error) { busy = false; controls(); message(errorMessage(error),true); }
+  }
+  async function signInOwner(event) {
+    event.preventDefault();
+    if (ownerSubmit.disabled || busy || current || !ready) return;
+    const password = ownerPassword.value;
+    ownerPassword.value = "";
+    busy = true; controls(); message("Betreiber-Anmeldung wird geprüft…");
+    try {
+      const token = window.BloxyTurnstile?.getToken ? await window.BloxyTurnstile.getToken() : "";
+      const data = await bridge.request("/owner-password",{password,turnstile_token:token});
+      if (data.status !== "authenticated") throw new Error("owner_login_failed");
+      await authenticated(data);
+    } catch (error) { busy = false; controls(); message(errorMessage(error),true); }
+  }
+  async function cancelAttempt() {
+    if (!current || busy) return;
+    const attemptId = current.attempt_id;
+    busy = true; controls();
+    try { await bridge.request("/cancel",{attempt_id:attemptId}); terminal("Der Versuch wurde abgebrochen."); }
+    catch (error) { busy = false; controls(); message("Der Abbruch konnte nicht bestätigt werden. Der Versuch endet spätestens mit seiner Ablaufzeit.",true); }
+  }
+  async function initialize() {
+    ready = false; controls(); message("Anmeldung wird vorbereitet…");
+    retry.classList.add("hidden");
+    try {
+      await bridge.bootstrap(true);
+      ready = true; controls(); message("Gib deinen Roblox-Benutzernamen ein und bestätige die Anmeldebedingungen.");
+      let saved;
+      try { saved = JSON.parse(sessionStorage.getItem(storageKey) || "null"); } catch {}
+      if (saved && Number(saved.expires_at) > bridge.now()) showAttempt(saved,saved.username);
+      else { current = null; saveAttempt(); }
+    } catch (error) {
+      message(errorMessage(error),true); retry.classList.remove("hidden");
+    }
+  }
+  form.addEventListener("submit",start);
+  ownerForm.addEventListener("submit",signInOwner);
+  ownerPassword.addEventListener("input",controls);
+  username.addEventListener("input",controls);
+  terms.addEventListener("change",controls);
+  cancel.addEventListener("click",cancelAttempt);
+  retry.addEventListener("click",initialize);
+  window.addEventListener("pagehide",clearTimers);
+  window.addEventListener("pageshow",event => { if (event.persisted) void initialize(); });
+  // Keep chat fresh without exposing a Supabase JWT to a browser WebSocket.
+  setInterval(() => {
+    if (!document.hidden && typeof authed === "function" && authed() && typeof loadMessages === "function") void loadMessages();
+  },10000);
+  void initialize();
 })();
 
 </script>
